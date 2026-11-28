@@ -1491,7 +1491,7 @@ We will control the hairbrush set using the following lemma.
 \end{theorem}
 
 \begin{proof}
-	Fix \(\ell\in\{1,\ldots,N\}\) with \(d_c(\ell)\ge 1\).
+	Fix \(\ell\in H_{*,k}\) with \(d_c(\ell)\ge 1\).
 	For each \(r\in R_c\) with \(\ell\in I_r\), choose
 	\(x_r\in T_\ell^\delta\cap P_r\), and let \(y_r\) be its
 	orthogonal projection onto the axis of \(T_c^\delta\).
@@ -1528,7 +1528,7 @@ We will control the hairbrush set using the following lemma.
 	\(\rho\lesssim_n L_\ell\lesssim 1\). Packing the
 	\(\delta\)-separated directions in these caps yields
 	\[
-	\#\{\ell\in\{1,\ldots,N\}:d_c(c(i))= k\}
+	\#\{\ell\in H_{*,k} :d_c(c(i))= k\}
 	\lesssim_n
 	\left(1+\frac{1}{\rho}\right)^{n-1}
 	\lesssim_n (\rho)^{1-n}.
@@ -1539,7 +1539,7 @@ So we have using \eqref{eq:use-this-important} that
 \begin{equation} \label{eq:hairbrush-bound}
 \begin{aligned}
 \sum_{k\geq2}R \#\{\ell:d_{i}(\ell)\ge k\} &\lesssim \sum_{k\geq2}R|H_{*,k}|  \\
-&\leq 	R\sum_{k\geq 2}\#\{\ell\in\{1,\ldots,N\}:d_c(c(i)) = k\} \\
+&\leq 	R\sum_{k\geq 2}\#\{\ell\in H_{*,k}:d_c(c(i)) = k\} \\
 &\lesssim_n Rq \\
 & \leq \sum_{i\in R}|I_i|.
 \end{aligned}
