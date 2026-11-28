@@ -108,11 +108,10 @@ private theorem sum_threshold_weights (n : ℕ) :
       simp [Nat.add_comm]
 
 omit [Nonempty T] in
-/-- The weighted global multiplicity identity in Lemma 4.9 and equation (8). -/
-theorem orderedTail_sum_eq_weighted_degrees :
+/-- Each tube contributes one pair for each two distinct incident labels. -/
+theorem orderedTail_sum_eq_sum_choose_degrees :
     (∑ k ∈ Finset.Icc 2 R.card, ∑ i ∈ R, (orderedTail R I i k).card) =
-      ∑ k ∈ Finset.Icc 2 R.card, (k - 1) *
-        (Finset.univ.filter fun ℓ : T => k ≤ (incidentLabels R I ℓ).card).card := by
+      ∑ ℓ : T, (incidentLabels R I ℓ).card.choose 2 := by
   classical
   let pairs := (R ×ˢ R).filter fun ij => ij.1 < ij.2
   have left : (∑ i ∈ R, ∑ j ∈ R.filter (fun j => i < j), (I i ∩ I j).card) =
@@ -128,11 +127,24 @@ theorem orderedTail_sum_eq_weighted_degrees :
   rw [← global_overlap_eq_sum_tails, left]
   simp_rw [inter, Finset.card_filter]
   rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro ℓ _
+  rw [← Finset.card_filter, count, Finset.card_product_filter_lt]
+
+omit [Nonempty T] in
+/-- The weighted global multiplicity identity in Lemma 4.9 and equation (8). -/
+theorem orderedTail_sum_eq_weighted_degrees :
+    (∑ k ∈ Finset.Icc 2 R.card, ∑ i ∈ R, (orderedTail R I i k).card) =
+      ∑ k ∈ Finset.Icc 2 R.card, (k - 1) *
+        (Finset.univ.filter fun ℓ : T => k ≤ (incidentLabels R I ℓ).card).card := by
+  classical
+  rw [orderedTail_sum_eq_sum_choose_degrees]
+  simp_rw [Finset.card_filter]
   simp_rw [Finset.mul_sum]
   rw [Finset.sum_comm (s := Finset.Icc 2 R.card)]
   apply Finset.sum_congr rfl
   intro ℓ _
-  rw [← Finset.card_filter, count, Finset.card_product_filter_lt, ← sum_threshold_weights]
+  rw [← sum_threshold_weights]
   let D := (incidentLabels R I ℓ).card
   have hd : D ≤ R.card := Finset.card_le_card (Finset.filter_subset _ _)
   have lev : (Finset.Icc 2 R.card).filter (fun k => k ≤ D) = Finset.Icc 2 D := by

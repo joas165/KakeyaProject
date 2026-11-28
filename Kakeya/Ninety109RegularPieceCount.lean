@@ -56,11 +56,11 @@ theorem regular_piece_count_of_lemma48_application [LinearOrder T]
   · exact incidence_sum_of_lemma48_application d C (s.B m) Finset.univ _
       (fun r _ => s.hParent m (regularLabelOfIndex a r).val) (regularIncidence a) happ
 
-theorem regular_label_count_of_ordered_overlap [DecidableEq T]
+theorem regular_label_count_of_global_ordered_overlap [DecidableEq T]
     [LinearOrder (PaperRegularLabel μ tubes (d + 2) s m)] (K : ℝ≥0)
-    (happ : OrderedOverlapBound K (s.B m) Finset.univ
-      (fun p : PaperRegularLabel μ tubes (d + 2) s m => s.parent m p.val)
-      (incidence tubes (fun p => s.retainedPiece m (Sum.inr p.val)))) :
+    (happ : GlobalOrderedOverlapBound K Finset.univ
+      (incidence tubes (fun p : PaperRegularLabel μ tubes (d + 2) s m =>
+        s.retainedPiece m (Sum.inr p.val)))) :
     let I := incidence tubes (fun p : PaperRegularLabel μ tubes (d + 2) s m =>
       s.retainedPiece m (Sum.inr p.val))
     let total := ∑ p, ((I p).card : ℝ)
@@ -73,8 +73,21 @@ theorem regular_label_count_of_ordered_overlap [DecidableEq T]
         retained_incidence_lower (s := s) (m := m) (Sum.inr p.val))
     simpa only [Finset.sum_const, nsmul_eq_mul, Finset.card_univ, PaperRegularLabel,
       Fintype.card_coe, incidence, mul_comm] using h
-  · exact incidence_sum_of_ordered_overlap K (s.B m) Finset.univ _
-      (fun p _ => s.hParent m p.val) _ happ
+  · exact incidence_sum_of_global_ordered_overlap K Finset.univ _ happ
+
+theorem regular_label_count_of_ordered_overlap [DecidableEq T]
+    [LinearOrder (PaperRegularLabel μ tubes (d + 2) s m)] (K : ℝ≥0)
+    (happ : OrderedOverlapBound K (s.B m) Finset.univ
+      (fun p : PaperRegularLabel μ tubes (d + 2) s m => s.parent m p.val)
+      (incidence tubes (fun p => s.retainedPiece m (Sum.inr p.val)))) :
+    let I := incidence tubes (fun p : PaperRegularLabel μ tubes (d + 2) s m =>
+      s.retainedPiece m (Sum.inr p.val))
+    let total := ∑ p, ((I p).card : ℝ)
+    dyadicScale (Fintype.card T) m * (paperRegularPieces μ tubes (d + 2) s m).card ≤ total ∧
+      total ≤ (1 + 2 * (K : ℝ)) * Fintype.card T :=
+  regular_label_count_of_global_ordered_overlap K
+    ((orderedOverlapBound_iff_global K (s.B m) Finset.univ _
+      (fun p _ => s.hParent m p.val) _).mp happ)
 
 theorem regular_label_count_of_lemma48_application [DecidableEq T]
     [LinearOrder (PaperRegularLabel μ tubes (d + 2) s m)] (C : ℝ≥0)

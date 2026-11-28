@@ -287,14 +287,26 @@ def OrderedOverlapBound {T L : Type*} [DecidableEq T] [LinearOrder L]
     ∑ j ∈ R.filter (fun j => i < j), ((I i ∩ I j).card : ℝ)) ≤
     K * ∑ c ∈ B, ∑ i ∈ R.filter (fun r => parent r = c), ((I i).card : ℝ)
 
+/-- The upper-triangular overlap bound over the labels themselves. -/
+def GlobalOrderedOverlapBound {T L : Type*} [DecidableEq T] [LinearOrder L]
+    (K : ℝ) (R : Finset L) (I : L → Finset T) : Prop :=
+  (∑ i ∈ R, ∑ j ∈ R.filter (fun j => i < j), ((I i ∩ I j).card : ℝ)) ≤
+    K * ∑ i ∈ R, ((I i).card : ℝ)
+
+theorem orderedOverlapBound_iff_global {T L : Type*} [DecidableEq T] [LinearOrder L]
+    (K : ℝ) (B : Finset T) (R : Finset L) (parent : L → T)
+    (hparent : (R : Set L).MapsTo parent B) (I : L → Finset T) :
+    OrderedOverlapBound K B R parent I ↔ GlobalOrderedOverlapBound K R I := by
+  unfold OrderedOverlapBound GlobalOrderedOverlapBound
+  rw [Finset.sum_fiberwise_of_maps_to hparent, Finset.sum_fiberwise_of_maps_to hparent]
+
 def Lemma48Application {T L : Type*} [DecidableEq T] [LinearOrder L]
     (d : ℕ) (C : ℝ) (B : Finset T) (R : Finset L) (parent : L → T) (I : L → Finset T) : Prop :=
   OrderedOverlapBound (dyadicOverlapConstant d C) B R parent I
 
-theorem incidence_sum_of_ordered_overlap {T L : Type*} [Fintype T] [DecidableEq T]
-    [LinearOrder L] (K : ℝ≥0) (B : Finset T) (R : Finset L) (parent : L → T)
-    (hparent : (R : Set L).MapsTo parent B) (I : L → Finset T)
-    (happ : OrderedOverlapBound K B R parent I) :
+theorem incidence_sum_of_global_ordered_overlap {T L : Type*} [Fintype T] [DecidableEq T]
+    [LinearOrder L] (K : ℝ≥0) (R : Finset L) (I : L → Finset T)
+    (happ : GlobalOrderedOverlapBound K R I) :
     ∑ i ∈ R, ((I i).card : ℝ) ≤ (1 + 2 * (K : ℝ)) * Fintype.card T := by
   classical
   let a (i : L) (ℓ : T) : ℝ := if ℓ ∈ I i then 1 else 0
@@ -311,8 +323,7 @@ theorem incidence_sum_of_ordered_overlap {T L : Type*} [Fintype T] [DecidableEq 
         by_cases hi : ℓ ∈ I i <;> by_cases hj : ℓ ∈ I j <;> simp [a, hi, hj]
       _ = _ := by simp [w, -Finset.mem_inter]
   have hpair : pairs ≤ (K : ℝ) * mass := by
-    unfold OrderedOverlapBound at happ
-    rw [Finset.sum_fiberwise_of_maps_to hparent, Finset.sum_fiberwise_of_maps_to hparent] at happ
+    unfold GlobalOrderedOverlapBound at happ
     simpa only [pairs, upper, mass, w, Finset.sum_filter] using happ
   have hsplit (i j) : w i j = (if i = j then ((I i).card : ℝ) else 0) +
       upper i j + upper j i := by
@@ -352,6 +363,14 @@ theorem incidence_sum_of_ordered_overlap {T L : Type*} [Fintype T] [DecidableEq 
       lt_of_le_of_ne (Finset.sum_nonneg (fun _ _ => Nat.cast_nonneg _)) (Ne.symm hm)
     apply le_of_mul_le_mul_right ?_ hpos
     nlinarith [mul_le_mul_of_nonneg_left hpair (Nat.cast_nonneg (Fintype.card T) : (0 : ℝ) ≤ _)]
+
+theorem incidence_sum_of_ordered_overlap {T L : Type*} [Fintype T] [DecidableEq T]
+    [LinearOrder L] (K : ℝ≥0) (B : Finset T) (R : Finset L) (parent : L → T)
+    (hparent : (R : Set L).MapsTo parent B) (I : L → Finset T)
+    (happ : OrderedOverlapBound K B R parent I) :
+    ∑ i ∈ R, ((I i).card : ℝ) ≤ (1 + 2 * (K : ℝ)) * Fintype.card T :=
+  incidence_sum_of_global_ordered_overlap K R I
+    ((orderedOverlapBound_iff_global K B R parent hparent I).mp happ)
 
 theorem incidence_sum_of_lemma48_application {T L : Type*} [Fintype T] [DecidableEq T]
     [LinearOrder L] (d : ℕ) (C : ℝ≥0) (B : Finset T) (R : Finset L) (parent : L → T)

@@ -1371,7 +1371,7 @@ So the previous lemmas gives
 \end{equation}
 For \(k\ge1\), set
 \[
-I_k:=\{\ell\in\{1,\ldots,N\}:d(\ell)\geq  k\},\qquad
+J_k:=\{\ell\in\{1,\ldots,N\}:d(\ell)\geq  k\},\qquad
 d_k(\ell):=d(\ell)\mathbf{1}_{J_k}(\ell),\qquad
 I_{i,k}:=I_i\cap J_k.
 \]
@@ -1410,48 +1410,88 @@ the remainder vanishes since $\max_{c\in \{1,\ldots,N\}}d_{c}(\ell) \geq d(\ell)
 So we have from the lemma above and \eqref{eq:use-this-important} that
 \begin{equation}
 \begin{aligned}	
-	\sum_k\sum_{c\in B}\sum_{i\in R_c}
-	\sum_k|E_{i,k}|
-	&= (k-1)\,
+	\sum_{c\in B}\sum_{i\in R_c}
+	\sum_{k\geq2}|E_{i,k}|
+	&= \sum_{k\geq 2}(k-1)\,
 	\#\{\ell\in\{1,\ldots,N\}:d(\ell)\ge k\} \\
-	&\leq \sum_k\sum_{\ell=1}^N d_k(\ell) \\
-	&= \sum_k\sum_{i \in R}|I_{i,k}| \\
-	&= \sum_{i \in R}\sum_k m_{i,k} \\
-	&\leq \sum_kR \#\{\ell:d_{0}(\ell)\ge k\}.
+	&= \frac{1}{2}\sum_{k\geq2}\sum_{\ell=1}^N d_k(\ell) \\
+	&= \frac{1}{2}\sum_{k\geq 2}\sum_{i \in R}|I_{i,k}| \\
+	&= \frac{1}{2}\sum_{i \in R}\sum_{k\geq 2} m_{i,k} \\
+	&\leq \frac{1}{2}\sum_{k\geq2}R|H_{*,k}|.
 \end{aligned}	
 \end{equation}
-We will control the last term using the following lemma. 
+The dominance is proved by the following lemma.
+\begin{lemma}[A dominating hairbrush]
+	\label{lem:dominating-hairbrush}
+	Let \(R\) be a finite nonempty set of regular labels. For each \(i\in R\),
+	let \(P_i\) be a nonempty piece contained in its parent piece
+	\(T_{c(i)}^\delta\), satisfying 
+	\[
+	d(c(i)) = k.
+	\]
+	Suppose that
+	\[
+	\ell\in H_{i,k} \quad\Longrightarrow\quad
+	T_\ell^\delta\cap P_i\ne\varnothing.
+	\]
+	Then there exists \(i_*\in R\) such that the hairbrush with stem
+	\(T_{c(i_*)}^\delta\) localized to \(P_{i_*}\), defined by
+	\[
+	\mathcal H_{*,k}:=
+	\{\ell\in H_{i,k}:T_\ell^\delta\cap P_{i_*}\ne\varnothing\},
+	\]
+	satisfies
+	\[
+	c(i_*) \in H_{*,k},
+	\]
+	and 
+	\[
+	|I_{i,k}|\le |I_{i_*}|\le |\mathcal H_{*,k}|
+	\qquad\text{for every }i\in R.
+	\]
+\end{lemma}
+
+\begin{proof}
+	Since \(R\) is finite and nonempty, choose \(i_*\in R\) such that
+	\[
+	|I_{i_*,k}|=\max_{i\in R}|H_{i,k}|.
+	\]
+	Every tube indexed by \(\mathcal H_*\) meets the stem at a point of
+	\(P_{i_*}\), since \(P_{i_*}\subseteq T_{c(i_*)}^\delta\).
+	The stem itself belongs to the hairbrush by assumption $d(c(i)) = k.$ 
+	By the incidence hypothesis, \(I_{i_*,k}\subseteq\mathcal H_*\), so
+	\[
+	|I_{i,k}|\le |I_{i_*}|\le|\mathcal H_{*,k}|
+	\qquad\text{for every }i\in R.
+	\]
+\end{proof}
+
+We will control the hairbrush set using the following lemma. 
 \begin{theorem}[Fixed-parent multiplicity tail]
 	\label{thm:fixed-parent-multiplicity-tail}
 	Let \(n\ge 3\), let \(0<\delta\le \rho\le 1\), and let
 	\(T_1^\delta,\ldots,T_N^\delta\) be unit-length tubes of radius
 	\(\delta\) with \(\delta\)-separated directions. Fix \(c\in \{1,\ldots,N\}\).
 	Suppose the balls \(B_r=B(b_r,\rho)\), \(r\in R_c\), are pairwise
-	disjoint and
+	disjoint. Define
 	\[
-	P_r\subseteq T_c^\delta\cap 3B_r,
-	\qquad
-	\ell\in I_r \;\Longrightarrow\; T_\ell^\delta\cap P_r\ne\varnothing.
-	\]
-	For every \(\ell\in\{1,\ldots,N\}\), define
-	\[
-	d_c(\ell):=\#\{r\in R_c:\ell\in I_r\}.
+	d_c(c(i)):=\#\{r\in R_c: r \in I_r\}.
 	\]
 	There exists \(k_0=k_0(n)\) such that, for every integer
 	\(k\ge k_0\),
 	\[
-	\#\{\ell\in\{1,\ldots,N\}:d_c(\ell)\ge k\}
-	\lesssim_n (k\rho)^{1-n}.
+	\#\{\ell\in H_{*,k}:d_c(c(i))= k\}
+	\lesssim_n q.
 	\]
 	In particular, if \(\rho=Cq^{-1/(n-1)}\), then
 	\[
-	\#\{\ell\in\{1,\ldots,N\}:d_c(\ell)\ge k\}
-	\lesssim_{n,C} q\,k^{1-n}.
+	\#\{\ell\in H_{*,k}:	d_c(c(i))= k\}
+	\lesssim_{n,C} q.
 	\]
 \end{theorem}
 
 \begin{proof}
-	Fix \(\ell\in\{1,\ldots,N\}\) with \(d_c(\ell)\ge k\).
+	Fix \(\ell\in\{1,\ldots,N\}\) with \(d_c(\ell)\ge 1\).
 	For each \(r\in R_c\) with \(\ell\in I_r\), choose
 	\(x_r\in T_\ell^\delta\cap P_r\), and let \(y_r\) be its
 	orthogonal projection onto the axis of \(T_c^\delta\).
@@ -1466,12 +1506,12 @@ We will control the last term using the following lemma.
 	\]
 	By disjointness and volume comparison,
 	\[
-	k\rho^n
+	\rho^n
 	\le d_c(\ell)\rho^n
 	\lesssim_n (L_\ell+\rho)\rho^{n-1}.
 	\]
-	Choosing \(k_0(n)\) sufficiently large gives
-	\(L_\ell\gtrsim_n k\rho\) for \(k\ge k_0(n)\).
+    We have
+	\(L_\ell\gtrsim_n k\rho\).
 	
 	Let \(\theta_\ell\) be the acute angle between the axes of
 	\(T_\ell^\delta\) and \(T_c^\delta\). Each endpoint of \(J_\ell\)
@@ -1481,23 +1521,29 @@ We will control the last term using the following lemma.
 	\[
 	L_\ell\sin\theta_\ell\le 4\delta,
 	\qquad
-	\sin\theta_\ell\lesssim_n \frac{\delta}{k\rho}.
+	\sin\theta_\ell\lesssim_n \frac{\delta}{\rho}.
 	\]
 	Thus all directions counted by the tail lie in two antipodal caps
 	about the parent direction. If the tail is nonempty, then
-	\(k\rho\lesssim_n L_\ell\lesssim 1\). Packing the
+	\(\rho\lesssim_n L_\ell\lesssim 1\). Packing the
 	\(\delta\)-separated directions in these caps yields
 	\[
-	\#\{\ell\in\{1,\ldots,N\}:d_c(\ell)\ge k\}
+	\#\{\ell\in\{1,\ldots,N\}:d_c(c(i))= k\}
 	\lesssim_n
-	\left(1+\frac{1}{k\rho}\right)^{n-1}
-	\lesssim_n (k\rho)^{1-n}.
+	\left(1+\frac{1}{\rho}\right)^{n-1}
+	\lesssim_n (\rho)^{1-n}.
 	\]
 	Substituting \(\rho=Cq^{-1/(n-1)}\) gives the final estimate.
 \end{proof}
-So we have 
-\[
-\]
+So we have using \eqref{eq:use-this-important} that 
+\begin{equation} \label{eq:hairbrush-bound}
+\begin{aligned}
+\sum_{k\geq2}R \#\{\ell:d_{i}(\ell)\ge k\} &\lesssim \sum_{k\geq2}R|H_{*,k}|  \\
+&\leq 	R\sum_{k\geq 2}\#\{\ell\in\{1,\ldots,N\}:d_c(c(i)) = k\} \\
+&\lesssim_n Rq \\
+& \leq \sum_{i\in R}|I_i|.
+\end{aligned}
+\end{equation}
 
 So using lemma \ref{lem:incidence-union-lower-bound} 
 \[ 

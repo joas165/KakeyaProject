@@ -226,42 +226,29 @@ noncomputable def tailOverlapConstant (d : ℕ) (K : ℝ≥0) : ℝ≥0 :=
       tsum_nonneg (fun k : ℕ => by positivity)
     positivity⟩
 
-theorem ordered_overlap_of_tails {d : ℕ} (hd : 1 ≤ d) (K : ℝ≥0) (q : ℝ)
-    (B : Finset T) (R : Finset L) (parent : L → T) (I : L → Finset T)
-    (hlow : ∀ i ∈ R, q ≤ (I i).card) (h : OrderedTailApplication d K q R I) :
-    OrderedOverlapBound (tailOverlapConstant d K) B R parent I := by
+theorem sum_level_cards_le {d : ℕ} (hd : 1 ≤ d) (K : ℝ≥0) (q : ℝ)
+    (levels : Finset ℕ) (count : ℕ → ℕ) (n : ℕ) (hlow : q ≤ (n : ℝ))
+    (hcard : ∀ k, count k ≤ n)
+    (htail : ∀ k : ℕ, multipleThreshold d ≤ k →
+      (count k : ℝ) ≤ K * q * ((k : ℝ) ^ (d + 1))⁻¹) :
+    (∑ k ∈ levels, (count k : ℝ)) ≤ tailOverlapConstant d K * n := by
   classical
-  unfold OrderedOverlapBound
-  rw [Finset.mul_sum]
-  apply Finset.sum_le_sum
-  intro c _
-  rw [Finset.mul_sum]
-  apply Finset.sum_le_sum
-  intro i hi
-  have hir := (Finset.mem_filter.mp hi).1
-  have he := congrArg (fun z : ℕ => (z : ℝ)) (ordered_overlap_eq_sum_tails R I hir)
-  push_cast at he
-  rw [he]
-  let levels := Finset.Icc 2 R.card
   let w := fun k : ℕ => ((k : ℝ) ^ (d + 1))⁻¹
   have hw (k) : 0 ≤ w k := by dsimp [w]; positivity
-  let n := ((I i).card : ℝ)
-  have hn : 0 ≤ n := Nat.cast_nonneg _
-  have per (k : ℕ) : ((orderedTail R I i k).card : ℝ) ≤
-      (if k ∈ Finset.range (multipleThreshold d) then n else 0) + (K * n) * w k := by
+  have hn : 0 ≤ (n : ℝ) := Nat.cast_nonneg _
+  have per (k : ℕ) : (count k : ℝ) ≤
+      (if k ∈ Finset.range (multipleThreshold d) then (n : ℝ) else 0) + (K * n) * w k := by
     split_ifs with hk
-    · exact le_add_of_le_of_nonneg (by
-        dsimp only [n]
-        exact_mod_cast Finset.card_le_card (Finset.filter_subset _ _ : orderedTail R I i k ⊆ I i))
+    · exact le_add_of_le_of_nonneg (by exact_mod_cast hcard k)
         (mul_nonneg (mul_nonneg K.coe_nonneg hn) (hw k))
     · rw [zero_add]
-      apply (h i hir k (by simpa using hk)).trans
-      exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (hlow i hir) K.coe_nonneg) (hw k)
-  have hnear : (∑ k ∈ levels, if k ∈ Finset.range (multipleThreshold d) then n else 0) ≤
+      apply (htail k (by simpa using hk)).trans
+      exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hlow K.coe_nonneg) (hw k)
+  have hnear : (∑ k ∈ levels, if k ∈ Finset.range (multipleThreshold d) then (n : ℝ) else 0) ≤
       multipleThreshold d * n := by
     rw [← Finset.sum_filter]
     calc
-      _ ≤ ∑ _k ∈ Finset.range (multipleThreshold d), n :=
+      _ ≤ ∑ _k ∈ Finset.range (multipleThreshold d), (n : ℝ) :=
         Finset.sum_le_sum_of_subset_of_nonneg (fun _ hk => (Finset.mem_filter.mp hk).2)
           (fun _ _ _ => hn)
       _ = _ := by simp
@@ -272,5 +259,38 @@ theorem ordered_overlap_of_tails {d : ℕ} (hd : 1 ≤ d) (K : ℝ≥0) (q : ℝ
   apply H.trans
   change _ ≤ (multipleThreshold d + (K : ℝ) * ∑' k, w k) * n
   linarith only [hnear, mul_le_mul_of_nonneg_left hs (mul_nonneg K.coe_nonneg hn)]
+
+private theorem ordered_overlap_row_of_tails {d : ℕ} (hd : 1 ≤ d) (K : ℝ≥0) (q : ℝ)
+    (R : Finset L) (I : L → Finset T) {i : L} (hi : i ∈ R)
+    (hlow : q ≤ (I i).card) (h : OrderedTailApplication d K q R I) :
+    (∑ j ∈ R.filter (fun j => i < j), ((I i ∩ I j).card : ℝ)) ≤
+      tailOverlapConstant d K * (I i).card := by
+  have he := congrArg (fun z : ℕ => (z : ℝ)) (ordered_overlap_eq_sum_tails R I hi)
+  push_cast at he
+  rw [he]
+  exact sum_level_cards_le hd K q _ _ _ hlow
+    (fun k => Finset.card_le_card (Finset.filter_subset _ _ : orderedTail R I i k ⊆ I i)) (h i hi)
+
+theorem global_ordered_overlap_of_tails {d : ℕ} (hd : 1 ≤ d) (K : ℝ≥0) (q : ℝ)
+    (R : Finset L) (I : L → Finset T)
+    (hlow : ∀ i ∈ R, q ≤ (I i).card) (h : OrderedTailApplication d K q R I) :
+    GlobalOrderedOverlapBound (tailOverlapConstant d K) R I := by
+  unfold GlobalOrderedOverlapBound
+  rw [Finset.mul_sum]
+  exact Finset.sum_le_sum fun i hi => ordered_overlap_row_of_tails hd K q R I hi (hlow i hi) h
+
+theorem ordered_overlap_of_tails {d : ℕ} (hd : 1 ≤ d) (K : ℝ≥0) (q : ℝ)
+    (B : Finset T) (R : Finset L) (parent : L → T) (I : L → Finset T)
+    (hlow : ∀ i ∈ R, q ≤ (I i).card) (h : OrderedTailApplication d K q R I) :
+    OrderedOverlapBound (tailOverlapConstant d K) B R parent I := by
+  unfold OrderedOverlapBound
+  rw [Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro c _
+  rw [Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro i hi
+  have hir := (Finset.mem_filter.mp hi).1
+  exact ordered_overlap_row_of_tails hd K q R I hir (hlow i hir) h
 
 end Kakeya.Ninety109

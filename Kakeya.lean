@@ -62,4 +62,5 @@ public import Kakeya.Ninety109RegularPieceCount
 public import Kakeya.Ninety109Endpoint
 public import Kakeya.Ninety118SecondEquality
 public import Kakeya.Ninety125MaxDegree
+public import Kakeya.Ninety109IntersectingParent
 @[expose] public section

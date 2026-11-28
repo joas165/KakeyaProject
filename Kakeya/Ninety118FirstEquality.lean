@@ -44,11 +44,8 @@ theorem orderedOverlapApplication_of_globalTailSumBound {C : ℝ≥0}
   let Label := PaperRegularLabel f.supportVolume f.tube (d + 2) f.pieces m
   let R := (Finset.univ : Finset Label)
   let I := incidence f.tube (fun i : Label => f.pieces.retainedPiece m (Sum.inr i.val))
-  let parent := fun i : Label => f.pieces.parent m i.val
-  have hp : (R : Set Label).MapsTo parent (f.pieces.B m) := fun i _ => f.pieces.hParent m i.val
-  change OrderedOverlapBound C (f.pieces.B m) R parent I
-  unfold OrderedOverlapBound
-  rw [Finset.sum_fiberwise_of_maps_to hp, Finset.sum_fiberwise_of_maps_to hp]
+  change GlobalOrderedOverlapBound C R I
+  unfold GlobalOrderedOverlapBound
   have he := congrArg (fun n : ℕ => (n : ℝ)) (global_overlap_eq_sum_tails R I)
   push_cast at he
   exact he.le.trans (h m hq hr)
