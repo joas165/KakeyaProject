@@ -1219,7 +1219,7 @@
 		 
 Next we show a key inequality
 \begin{equation} \label{eq:key-bound}
-	\sum_{r \in I_r}|I_r| \lesssim N.
+	\sum_{r \in I_r}|I_r| \lesssim N \ln N.
 \end{equation}
 We split by cases. 
 If
@@ -1249,259 +1249,148 @@ We have
 \end{align*}
 where $b<c$ means that $T_b^\delta$ precedes $T_c^\delta$ in the greedy
 selection order.
-
-\begin{lemma} \label{lem:decomposition}
-	Let
-	\[
-	R=\bigsqcup_{c\in B}R_c,
-	\]
-	and, for each \(i\in R\) and \(k\ge2\), define
-	\[
-	E_{i,k}:=
-	\left\{
-	\ell\in I_i:
-	\#\{j\in R:i\le j,\ \ell\in I_j\}\ge k
-	\right\}.
-	\]
-	Then
-	\[
-	\sum_{c\in B}\sum_{i\in R_c}
-	\sum_{\substack{j\in R\\i<j}}|I_i\cap I_j|
-	=
-	\sum_{c\in B}\sum_{i\in R_c}
-	\sum_{k\ge2}|E_{i,k}|.
-	\]
-\end{lemma}
-
-\begin{proof}
-	Fix \(i\in R\). Counting the pairs
-	\((j,\ell)\) satisfying \(j>i\) and
-	\(\ell\in I_i\cap I_j\) in two ways gives
-	\[
-	\sum_{\substack{j\in R\\i<j}}|I_i\cap I_j|
-	=
-	\sum_{\ell\in I_i}
-	\#\{j\in R:i<j,\ \ell\in I_j\}.
-	\]
-	
-	For each \(\ell\in I_i\), write
-	\[
-	d_i(\ell):=
-	\#\{j\in R:i\le j,\ \ell\in I_j\}.
-	\]
-	Since \(\ell\in I_i\), the number of indices
-	\(j>i\) such that \(\ell\in I_j\) is
-	\(d_i(\ell)-1\).
-	
-	By the definition of \(E_{i,k}\),
-	\[
-	\ell\in E_{i,k}
-	\quad\Longleftrightarrow\quad
-	2\le k\le d_i(\ell).
-	\]
-	Consequently,
-	\[
-	d_i(\ell)-1
-	=
-	\sum_{k\ge2}\mathbf{1}_{E_{i,k}}(\ell).
-	\]
-	
-	Interchanging the finite sums yields
-	\[
-	\begin{aligned}
-		\sum_{\substack{j\in R\\i<j}}|I_i\cap I_j|
-		&=\sum_{\ell\in I_i}(d_i(\ell)-1)\\
-		&=\sum_{\ell\in I_i}
-		\sum_{k\ge2}\mathbf{1}_{E_{i,k}}(\ell)\\
-		&=\sum_{k\ge2}|E_{i,k}|.
-	\end{aligned}
-	\]
-	Summing this identity over \(i\in R_c\)
-	and \(c\in B\) completes the proof.
-\end{proof}
-We will need the following lemma.
-\begin{lemma}[Weighted multiplicity tail identity] \label{lem:weighted-tail-identity}
-	Let \(R=\bigsqcup_{c\in B}R_c\) be a finite totally ordered set
-	of labels, and let \(I_i\subseteq\{1,\ldots,N\}\) for each \(i\in R\).
-	Define the global multiplicity and the ordered tails by
-	\[
-	d(\ell):=\#\{i\in R:\ell\in I_i\},
-	\qquad
-	E_{i,k}:=
-	\bigl\{\ell\in I_i:
-	\#\{j\in R:i\le j,\ \ell\in I_j\}\ge k\bigr\}.
-	\]
-	Then
-	\[
-	\sum_{k\ge2}\sum_{c\in B}\sum_{i\in R_c}|E_{i,k}|
-	=
-	\sum_{k\ge2}(k-1)\,
-	\#\{\ell\in\{1,\ldots,N\}:d(\ell)\ge k\}.
-	\]
-\end{lemma}
-
-\begin{proof}
-	Fix \(\ell\) and list the labels containing it as
-	\(i_1<\cdots<i_d\), where \(d=d(\ell)\).
-	At \(i_a\), exactly \(d-a+1\) of these labels remain, including
-	\(i_a\) itself. Thus \(\ell\in E_{i_a,k}\) precisely when
-	\(2\le k\le d-a+1\), among the thresholds \(k\ge2\).
-	Since the sets \(R_c\) partition \(R\), each \(i_a\) is counted
-	once, and the total contribution of \(\ell\) to the left-hand side is
-	\[
-	\sum_{a=1}^{d}(d-a)=\binom{d}{2}.
-	\]
-	On the right-hand side, \(\ell\) contributes \(k-1\) for each
-	\(2\le k\le d\), giving
-	\[
-	\sum_{k=2}^{d}(k-1)=\binom{d}{2}.
-	\]
-	Summing over \(\ell=1,\ldots,N\) proves the identity.
-\end{proof}
-So the previous lemmas gives
-\begin{equation} 
-\label{eq:use-this-important}
-\sum_{c\in B}\sum_{i\in R_c}
-\sum_{\substack{j\in R\\i<j}}|I_i\cap I_j|
-=
-\sum_{c\in B}\sum_{i\in R_c}
-\sum_{k\ge2}|E_{i,k}|.
-= \sum_{k\ge2}(k-1)\,
-\#\{\ell\in\{1,\ldots,N\}:d(\ell)\ge k\}.
-\end{equation}
-For \(k\ge1\), set
-\[
-I_k:=\{\ell\in\{1,\ldots,N\}:d(\ell)\geq  k\},\qquad
-d_k(\ell):=d(\ell)\mathbf{1}_{J_k}(\ell),\qquad
-I_{i,k}:=I_i\cap J_k.
-\]
-Fix \(i\in R\) and \(k\ge1\), and let \(c(i)\) be the parent of \(P_i\).
-Two distinct tubes are \(k\)-linked by \(c(i)\) if each occurs in at
-least \(k\) labels of \(R_{c(i)}\). Set
-\[
-H_{i,k}:=\{\ell\in I_i:d_{c(i)}(\ell)\ge k\},
-\qquad m_{i,k}:=|H_{i,k}|.
-\]
-The number of unordered pairs in \(I_i\) that are \(k\)-linked by
-\(c(i)\) is \(P_{i,k}=\binom{m_{i,k}}{2}\).
-For each \(\ell\in\{1,\ldots,N\}\), choose \(c_\ell\in \{1,\ldots,N\}\) such that
-\[
-d_{c_\ell}(\ell)=\max_{c\in \{1,\ldots,N\}}d_c(\ell).
-\]
-For \(i\in R\) and \(k\ge1\), set
-\[
-H_{i,k}
-:=\{\ell\in I_i:d_{c_\ell}(\ell)\ge k\}
-=\{\ell\in I_i:\max_{c\in \{1,\ldots,N\}}d_c(\ell)\ge k\},
-\qquad m_{i,k}:=|H_{i,k}|.
-\]
-Since \(\max_{c\in B}d_c(\ell)\le d(\ell)\), we have
-\(H_{i,k}\subseteq I_{i,k}\), and hence
-\[
-|I_{i,k}|
-=m_{i,k}
-+\#\{\ell\in I_i:\max_{c\in \{1,\ldots,N\}}d_c(\ell)<k\le d(\ell)\}.
-\]
-Recalling 	\[
-d(\ell):=\#\{i\in R:\ell\in I_i\}\]
-the remainder vanishes since $\max_{c\in \{1,\ldots,N\}}d_{c}(\ell) \geq d(\ell) \geq k.$
-
-
-So we have from the lemma above and \eqref{eq:use-this-important} that
-\begin{equation}
-\begin{aligned}	
-	\sum_k\sum_{c\in B}\sum_{i\in R_c}
-	\sum_k|E_{i,k}|
-	&= (k-1)\,
-	\#\{\ell\in\{1,\ldots,N\}:d(\ell)\ge k\} \\
-	&\leq \sum_k\sum_{\ell=1}^N d_k(\ell) \\
-	&= \sum_k\sum_{i \in R}|I_{i,k}| \\
-	&= \sum_{i \in R}\sum_k m_{i,k} \\
-	&\leq \sum_kR \#\{\ell:d_{0}(\ell)\ge k\}.
-\end{aligned}	
-\end{equation}
-We will control the last term using the following lemma. 
-\begin{theorem}[Fixed-parent multiplicity tail]
-	\label{thm:fixed-parent-multiplicity-tail}
-	Let \(n\ge 3\), let \(0<\delta\le \rho\le 1\), and let
+\begin{lemma}[Overlap of two separated pieces]
+	\label{lem:two-piece-overlap}
+	Let \(n\ge3\) and \(0<\delta\le1\). Let
 	\(T_1^\delta,\ldots,T_N^\delta\) be unit-length tubes of radius
-	\(\delta\) with \(\delta\)-separated directions. Fix \(c\in B\).
-	Suppose the balls \(B_r=B(b_r,\rho)\), \(r\in R_c\), are pairwise
-	disjoint and
+	\(\delta\) with \(\delta\)-separated directions. Fix a parent tube
+	\(T_c^\delta\) with direction \(\omega_c\), and let \(Q_c\) denote
+	orthogonal projection onto \(\omega_c^\perp\).
+	
+	For \(i\ne j\), suppose
 	\[
-	P_r\subseteq T_c^\delta\cap 3B_r,
-	\qquad
-	\ell\in I_r \;\Longrightarrow\; T_\ell^\delta\cap P_r\ne\varnothing.
+	P_i\cap T_c^\delta\ne\varnothing,\qquad
+	P_j\cap T_c^\delta\ne\varnothing,\qquad
+	D_{ij}:=\operatorname{dist}(P_i,P_j)>0.
 	\]
-	For every \(\ell\in\{1,\ldots,N\}\), define
+	For \(u\in\{i,j\}\), set
 	\[
-	d_c(\ell):=\#\{r\in R_c:\ell\in I_r\}.
+	I_u:=\{\ell:T_\ell^\delta\cap P_u\ne\varnothing\}.
 	\]
-	There exists \(k_0=k_0(n)\) such that, for every integer
-	\(k\ge k_0\),
+	Suppose that for each \(\ell\in I_i\cap I_j\) there exist hits
 	\[
-	\#\{\ell\in\{1,\ldots,N\}:d_c(\ell)\ge k\}
-	\lesssim_n (k\rho)^{1-n}.
+	x_i\in T_\ell^\delta\cap P_i,\qquad
+	x_j\in T_\ell^\delta\cap P_j
 	\]
-	In particular, if \(\rho=Cq^{-1/(n-1)}\), then
+	such that \(\|Q_c(x_j-x_i)\|\le 2\delta\). Then
 	\[
-	\#\{\ell\in\{1,\ldots,N\}:d_c(\ell)\ge k\}
-	\lesssim_{n,C} q\,k^{1-n}.
+	|I_i\cap I_j|
+	\lesssim_n \min\bigl\{|I_i|,\ |I_j|,\ D_{ij}^{\,1-n}\bigr\}.
 	\]
-\end{theorem}
+	In particular, if \(D_{ij}\ge a\rho\) and
+	\(\rho=Cq^{-1/(n-1)}\) for \(a,C>0\), then
+	\[
+	|I_i\cap I_j|\lesssim_n (aC)^{1-n}q.
+	\]
+\end{lemma}
 
 \begin{proof}
-	Fix \(\ell\in\{1,\ldots,N\}\) with \(d_c(\ell)\ge k\).
-	For each \(r\in R_c\) with \(\ell\in I_r\), choose
-	\(x_r\in T_\ell^\delta\cap P_r\), and let \(y_r\) be its
-	orthogonal projection onto the axis of \(T_c^\delta\).
-	Let \(J_\ell\) be the smallest segment containing these projections,
-	and write \(L_\ell=|J_\ell|\). Since \(T_c^\delta\) has unit length,
-	\(L_\ell\lesssim 1\).
-	
-	For each such \(r\), the inclusions \(x_r\in 3B_r\) and
-	\(x_r\in T_c^\delta\) give
+	The bounds by \(|I_i|\) and \(|I_j|\) follow from inclusion.
+	Suppose first that \(D_{ij}\ge4\delta\). For each
+	\(\ell\in I_i\cap I_j\), choose the two hits given by the hypothesis
+	and let \(y_i,y_j\) be their orthogonal projections onto the axis
+	of \(T_\ell^\delta\). Since \(|x_u-y_u|\le\delta\) for \(u=i,j\),
 	\[
-	B_r\subseteq \{z:\operatorname{dist}(z,J_\ell)\le 5\rho\}.
-	\]
-	By disjointness and volume comparison,
-	\[
-	k\rho^n
-	\le d_c(\ell)\rho^n
-	\lesssim_n (L_\ell+\rho)\rho^{n-1}.
-	\]
-	Choosing \(k_0(n)\) sufficiently large gives
-	\(L_\ell\gtrsim_n k\rho\) for \(k\ge k_0(n)\).
-	
-	Let \(\theta_\ell\) be the acute angle between the axes of
-	\(T_\ell^\delta\) and \(T_c^\delta\). Each endpoint of \(J_\ell\)
-	lies within \(2\delta\) of the axis of \(T_\ell^\delta\).
-	Projecting their difference onto the orthogonal complement of
-	the direction of \(T_\ell^\delta\) gives
-	\[
-	L_\ell\sin\theta_\ell\le 4\delta,
+	|y_j-y_i|\ge D_{ij}-2\delta\ge\tfrac12 D_{ij},
 	\qquad
-	\sin\theta_\ell\lesssim_n \frac{\delta}{k\rho}.
+	\|Q_c(y_j-y_i)\|
+	\le |y_j-x_j|+\|Q_c(x_j-x_i)\|+|x_i-y_i|
+	\le4\delta.
 	\]
-	Thus all directions counted by the tail lie in two antipodal caps
-	about the parent direction. If the tail is nonempty, then
-	\(k\rho\lesssim_n L_\ell\lesssim 1\). Packing the
-	\(\delta\)-separated directions in these caps yields
+	Writing \(\theta_\ell\) for the acute angle between the two tube axes,
+	we therefore have
 	\[
-	\#\{\ell\in\{1,\ldots,N\}:d_c(\ell)\ge k\}
-	\lesssim_n
-	\left(1+\frac{1}{k\rho}\right)^{n-1}
-	\lesssim_n (k\rho)^{1-n}.
+	\sin\theta_\ell
+	=\frac{\|Q_c(y_j-y_i)\|}{|y_j-y_i|}
+	\le\frac{8\delta}{D_{ij}}.
 	\]
-	Substituting \(\rho=Cq^{-1/(n-1)}\) gives the final estimate.
+	Packing the \(\delta\)-separated directions in the resulting two
+	antipodal caps gives
+	\[
+	|I_i\cap I_j|
+	\lesssim_n (1+D_{ij}^{-1})^{n-1}
+	\lesssim_n D_{ij}^{\,1-n}.
+	\]
+	Here \(D_{ij}\lesssim1\), since both pieces meet the same
+	unit-length parent tube.
+	
+	If \(0<D_{ij}<4\delta\), packing on the whole sphere gives
+	\[
+	|I_i\cap I_j|\le N\lesssim_n\delta^{1-n}
+	\lesssim_n D_{ij}^{\,1-n}.
+	\]
+	Finally, \(D_{ij}\ge a\rho\) implies
+	\(D_{ij}^{\,1-n}\le(a\rho)^{1-n}=(aC)^{1-n}q\).
 \end{proof}
-So we have 
+Suppose there exists a parent tube \(T_c^\delta\) such that, for every
+\(\ell\in I_i\cap I_j\) and each \(u\in\{i,j\}\),
 \[
+T_c^\delta\cap T_\ell^\delta\cap P_u\ne\varnothing.
+\]
+Choose \(x_u\) in this triple intersection. Since \(x_i,x_j\) both
+lie within \(\delta\) of the parent axis, their transverse displacement
+satisfies
+\[
+\bigl\|\operatorname{proj}_{\omega_c^\perp}(x_j-x_i)\bigr\|
+\le 2\delta.
+\]
+We can use an helper tube \(T_c^\delta\) that is not necessary among the original tubes.
+We have an integral formula for the sum over the distance.
+\begin{lemma}[Integral formula for the truncated distance sum]
+	\label{lem:truncated-distance-sum}
+	Let \(n\ge2\), let \(\rho>0\), and let \((P_i)_{i\in R}\) be a finite
+	ordered family of nonempty subsets of \(\mathbb R^n\). Write
+	\(D_{ij}=\operatorname{dist}(P_i,P_j)\) and, for \(t\ge\rho\), set
+	\[
+	A_\rho(t)
+	:=\#\{(i,j)\in R\times R:i<j,\ \rho\le D_{ij}<t\}.
+	\]
+	Then
+	\[
+	\sum_{\substack{i,j\in R\\i<j,\ D_{ij}\ge\rho}} D_{ij}^{1-n}
+	=(n-1)\int_\rho^\infty A_\rho(t)\,\frac{dt}{t^n}.
+	\]
+\end{lemma}
+
+\begin{proof}
+	Interchanging the finite sum with the integral gives
+	\[
+	(n-1)\int_\rho^\infty A_\rho(t)\,\frac{dt}{t^n}
+	=\sum_{\substack{i,j\in R\\i<j,\ D_{ij}\ge\rho}}
+	(n-1)\int_{D_{ij}}^\infty \frac{dt}{t^n}
+	=\sum_{\substack{i,j\in R\\i<j,\ D_{ij}\ge\rho}} D_{ij}^{1-n}.
+	\]
+\end{proof}
+
+Let \(I_\delta\) be an interval of length \(\delta\), and let
+\[
+C_j=I_\delta\times B^{n-1}(r_j,\rho),\qquad j\in R,
+\]
+be pairwise disjoint cylinders. Suppose
+\(P_j\subseteq I_\delta\times B^{n-1}(r_j,3\rho)\), and write
+\(D_{ij}=\operatorname{dist}(P_i,P_j)\). For \(t\ge\rho\), set
+\[
+A_\rho(t):=\#\{(i,j)\in R^2:i<j,\ \rho\le D_{ij}<t\}.
+\]
+Fix \(i\). If \(D_{ij}<t\), then \(|r_j-r_i|<t+6\rho\), so
+\(C_j\subseteq I_\delta\times B^{n-1}(r_i,t+7\rho)\).
+By disjointness and summation over \(i\),
+\[
+A_\rho(t)
+\le |R|\,
+\frac{\delta\,|B^{n-1}(0,t+7\rho)|}
+{\delta\,|B^{n-1}(0,\rho)|}
+\lesssim_n |R|\left(\frac{t}{\rho}\right)^{n-1}.
+\]
+So the integral representation \ref{lem:truncated-distance-sum} gives
+\[
+\sum_{\substack{i,j\in R\\i<j,\ D_{ij}\ge\rho}} D_{ij}^{1-n}
+=(n-1)\int_\rho^\infty A_\rho(t)\,\frac{dt}{t^n} \leq q|R|\ln N.
 \]
 
-So using lemma \ref{lem:incidence-union-lower-bound} 
+Thus, using lemma \ref{lem:incidence-union-lower-bound} 
 \[ 
-\bigl(\sum_{r\in R}|I_r|\bigr)^2 \lesssim |U|(\sum_{\substack{r,s\in R\\r<s}}|I_r\cap I_s|) \leq |U|qR \lesssim N\sum_{i \in R}|I_i|. 	 
+\bigl(\sum_{r\in R}|I_r|\bigr)^2 \lesssim |U|(\sum_{\substack{r,s\in R\\r<s}}|I_r\cap I_s|) \lesssim N\sum_{j > i  \in R}D_{ij}^{1-n} \lesssim \ln N N\sum_{i \in R}|I_i|. 	 
 \]
 which after a little algebra is the key bound \eqref{eq:key-bound}.  
 Hence,
@@ -1509,16 +1398,16 @@ Hence,
 \begin{aligned}
 	q|\mathcal P|
 	\leq  \sum_{r \in R}|\{i\in\{1,\ldots,N\}: T_i^\delta\cap P_r\ne\varnothing\}| 
-	\lesssim N.
+	\lesssim N\ln N.
 \end{aligned}
 \]
 	So we have 
 	\[
-	|\mathcal P| = |\mathcal P_{reg}| + |\mathcal P_{exec}| \lesssim 2^{-m}.
+	|\mathcal P| = |\mathcal P_{reg}| + |\mathcal P_{exec}| \lesssim 2^{-m}N\ln N.
 	\]
 	So we have 
 	\begin{equation}
-		|F_m| \lesssim \sum_ {j=1}^{|\mathcal P|}|T^\delta_j(a_j) \cap B(b_{j},3C2^{-m/(n-1)}) \cap G_j \cap F_m| \lesssim \delta^{n-1}|\mathcal P|2^{-m/(n-1)} \lesssim 2^{-mn/(n-1)}.
+		|F_m| \lesssim \sum_ {j=1}^{|\mathcal P|}|T^\delta_j(a_j) \cap B(b_{j},3C2^{-m/(n-1)}) \cap G_j \cap F_m| \lesssim \delta^{n-1}|\mathcal P|2^{-m/(n-1)} \lesssim \ln N2^{-mn/(n-1)}.
 	\end{equation}
 	So the Theorem~\ref{thm:main} holds after a simple calculation from \eqref{eq:final1}, \eqref{eq:final2},\eqref{eq:final3}, and above:
 	\[
@@ -1728,7 +1617,7 @@ Hence,
 	
 	\section*{Acknowledgments}
 	
-	The author used OpenAI's ChatGPT, and Anthropic's Claude, to assist with
+	The author used ChatGPT, Grok, Gemini, and Anthropic's Claude, to assist with
 	mathematical discussions, proof review, LaTeX
 	preparation, and Lean 4 formalization.
 	The mathematical arguments and responsibility

@@ -69,9 +69,9 @@ noncomputable def regularOrderedOverlap (s : RetainedDyadicData (K := L) μ tube
     (C : ℝ≥0) (m : DyadicIndex (Fintype.card T))
     [LinearOrder (PaperRegularLabel μ tubes (d + 2) s m)] : Prop := by
   classical
-  exact OrderedOverlapBound C (s.B m) Finset.univ
-    (fun i : PaperRegularLabel μ tubes (d + 2) s m => s.parent m i.val)
-    (incidence tubes (fun i => s.retainedPiece m (Sum.inr i.val)))
+  exact GlobalOrderedOverlapBound C Finset.univ
+    (incidence tubes (fun i : PaperRegularLabel μ tubes (d + 2) s m =>
+      s.retainedPiece m (Sum.inr i.val)))
 
 private theorem complete_count (s : RetainedDyadicData (K := L) μ tubes (d + 2))
     (A K : ℝ≥0) (m : DyadicIndex (Fintype.card T))
@@ -81,7 +81,7 @@ private theorem complete_count (s : RetainedDyadicData (K := L) μ tubes (d + 2)
     dyadicScale (Fintype.card T) m * ((s.B m).card + ((s.P m).card : ℝ)) ≤
       (7 + 2 * (tailOverlapConstant d K : ℝ) + 8 * dyadicOverlapConstant d A) * Fintype.card T := by
   classical
-  have hr := regular_label_count_of_ordered_overlap (s := s) _ ho
+  have hr := regular_label_count_of_global_ordered_overlap (s := s) _ ho
   have hreg := hr.1.trans hr.2
   have hp := paper_regular_exceptional_card μ tubes (d + 2) s m
   have hp' : ((s.P m).card : ℝ) = (paperRegularPieces μ tubes (d + 2) s m).card +
@@ -546,9 +546,7 @@ theorem orderedOverlapApplication_of_tails (hd : 1 ≤ d) {K : ℝ≥0}
   classical
   intro m hq hr
   let := f.regularOrder m
-  exact ordered_overlap_of_tails hd K _ (f.pieces.B m) Finset.univ
-    (fun i : PaperRegularLabel f.supportVolume f.tube (d + 2) f.pieces m =>
-      f.pieces.parent m i.val) _
+  exact global_ordered_overlap_of_tails hd K _ Finset.univ _
     (fun i _ => retained_incidence_lower (s := f.pieces) (m := m) (Sum.inr i.val))
     (h m hq hr)
 
