@@ -600,3 +600,21 @@ the geometric, counting, and analytic declarations used throughout the project.
 #print axioms Kakeya.Ninety109.orderedTail_eq_of_maxDegree
 #check Kakeya.Ninety109.TubeFamily.logarithmic_norm_bound_of_maxDegree
 #print axioms Kakeya.Ninety109.TubeFamily.logarithmic_norm_bound_of_maxDegree
+
+-- KakeyaNinety135, with the threshold sum as the remaining hypothesis.
+#print axioms Kakeya.Ninety109.fixed_parent_overlap_of_subset
+#print axioms Kakeya.Ninety109.fixed_parent_overlap_scale_bound
+#print axioms Kakeya.Ninety109.twice_orderedTail_sum_eq_levelIncident_sum
+#check Kakeya.Ninety109.TubeFamily.LevelIncidentSumBound
+#print axioms Kakeya.Ninety109.TubeFamily.logarithmic_norm_bound_of_levelIncidentSumBound
+
+-- KakeyaNinety139: incidence union, distance integral, and conditional endpoint.
+#print axioms Kakeya.Ninety109.incidence_union_lower_bound
+#print axioms Kakeya.Ninety109.truncated_distance_sum
+#print axioms Kakeya.Ninety109.truncated_pair_count_le
+#print axioms Kakeya.Ninety109.truncated_distance_integral_le
+#print axioms Kakeya.Ninety109.globalOrderedOverlapBound_of_distance_split
+#print axioms Kakeya.Ninety109.close_ordered_pairs_eq_empty
+#print axioms Kakeya.Ninety109.TubeFamily.two_piece_overlap_of_common_parent
+#print axioms Kakeya.Ninety109.TubeFamily.logarithmic_squared_norm_bound_of_orderedOverlap
+#print axioms Kakeya.Ninety109.TubeFamily.logarithmic_squared_norm_bound_of_distance_split
