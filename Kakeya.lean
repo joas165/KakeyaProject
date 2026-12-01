@@ -65,4 +65,5 @@ public import Kakeya.Ninety125MaxDegree
 public import Kakeya.Ninety109IntersectingParent
 public import Kakeya.Ninety135Endpoint
 public import Kakeya.Ninety139Endpoint
+public import Kakeya.Ninety146ShortDistance
 @[expose] public section

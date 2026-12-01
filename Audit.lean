@@ -618,3 +618,7 @@ the geometric, counting, and analytic declarations used throughout the project.
 #print axioms Kakeya.Ninety109.TubeFamily.two_piece_overlap_of_common_parent
 #print axioms Kakeya.Ninety109.TubeFamily.logarithmic_squared_norm_bound_of_orderedOverlap
 #print axioms Kakeya.Ninety109.TubeFamily.logarithmic_squared_norm_bound_of_distance_split
+
+-- KakeyaNinety146: short-distance cylinder count and incidence overlap.
+#print axioms Kakeya.Ninety109.short_distance_cylinder_count
+#print axioms Kakeya.Ninety109.short_distance_incidence_overlap

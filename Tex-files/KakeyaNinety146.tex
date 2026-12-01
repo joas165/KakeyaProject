@@ -1322,10 +1322,17 @@ selection order.
 	Finally, \(D_{ij}\ge a\rho\) implies
 	\(D_{ij}^{\,1-n}\le(a\rho)^{1-n}=(aC)^{1-n}q\).
 \end{proof}
-Suppose there exists a parent tube \(T_c^\delta\) such that, for every
-\(\ell\in I_i\cap I_j\) and each \(u\in\{i,j\}\),
+Denote 
 \[
-T_c^\delta\cap T_\ell^\delta\cap P_u\ne\varnothing.
+I_{ir} := \{\ell: T_{\ell} \cap B(x_{ir},\delta) \neq \emptyset\},
+\]
+where $B(x_j,\delta)$ are among disjoint balls with 
+\[
+P_{i} \subset \bigcup_{r} B(x_{ir},3\delta).
+\]
+There exists a parent tube \(T_c^\delta\) such that for each $\ell \in |I_{ir} \cap I_{js}|$ , and for each \(u\in\{ir,js\}\),
+\[
+T_c^\delta\cap T_\ell^\delta\cap B(x_u,\delta) \ne\varnothing.
 \]
 Choose \(x_u\) in this triple intersection. Since \(x_i,x_j\) both
 lie within \(\delta\) of the parent axis, their transverse displacement
@@ -1382,10 +1389,54 @@ A_\rho(t)
 {\delta\,|B^{n-1}(0,\rho)|}
 \lesssim_n |R|\left(\frac{t}{\rho}\right)^{n-1}.
 \]
-So the integral representation \ref{lem:truncated-distance-sum} gives
+For the short distance bound we need the following lemma.
+\begin{lemma}[Short-distance incidence overlap] \label{lem:short-distance-overlap}
+	Let \(n\ge 2\), \(0<\delta\le\rho\), and let \(R\) be a finite
+	ordered set. Let \(I_\delta\) be an interval of length \(\delta\).
+	Suppose the cylinders
+	\[
+	C_i=I_\delta\times B^{n-1}(r_i,\rho),\qquad i\in R,
+	\]
+	are pairwise disjoint. For each \(i\in R\), let
+	\(P_i\subseteq I_\delta\times B^{n-1}(r_i,3\rho)\) be nonempty,
+	and let \(I_i\) be its finite set of incident tube labels.
+	Write \(D_{ij}=\operatorname{dist}(P_i,P_j)\).
+	
+	Then, for every \(i\in R\) and \(\delta\le t\le\rho\),
+	\[
+	\#\{j>i:\delta\le D_{ij}\le t\}
+	\le \left(7+\frac{t}{\rho}\right)^{n-1}.
+	\]
+	Consequently,
+	\[
+	\sum_{i\in R}\sum_{\substack{j>i\\ \delta\le D_{ij}\le\rho}}
+	|I_i\cap I_j|
+	\le 8^{n-1}\sum_{i\in R}|I_i|.
+	\]
+\end{lemma}
+
+\begin{proof}
+	Fix \(i\in R\). For all \(x\in P_i\) and \(y\in P_j\), the
+	transverse coordinates give \(|r_i-r_j|\le 6\rho+|x-y|\).
+	Taking the infimum yields \(|r_i-r_j|\le 6\rho+D_{ij}\).
+	Thus, whenever \(D_{ij}\le t\),
+	\[
+	C_j\subseteq I_\delta\times B^{n-1}(r_i,7\rho+t).
+	\]
+	By disjointness, the number of such \(j>i\) is at most
+	\[
+	\frac{\delta\,|B^{n-1}(0,7\rho+t)|}
+	{\delta\,|B^{n-1}(0,\rho)|}
+	=\left(7+\frac{t}{\rho}\right)^{n-1}.
+	\]
+	At \(t=\rho\), at most \(8^{n-1}\) labels occur in each row.
+	Since \(|I_i\cap I_j|\le |I_i|\), the row contributes at most
+	\(8^{n-1}|I_i|\). Summing over \(i\) proves the claim.
+\end{proof}
+So the integral representation \ref{lem:truncated-distance-sum} and the sum \ref{lem:short-distance-overlap} give
 \[
-\sum_{\substack{i,j\in R\\i<j,\ D_{ij}\ge\rho}} D_{ij}^{1-n}
-=(n-1)\int_\rho^\infty A_\rho(t)\,\frac{dt}{t^n} \leq q|R|\ln N.
+\sum_{\substack{i,j\in R\\i<j}} |I_i \cap I_j|
+\leq q|R|\ln N + \sum_{\substack{i,j\in R\\i<j}} |I_i \cap I_j| \lesssim  \ln N\sum_{\substack{i,j\in R\\i<j}} |I_i \cap I_j|.
 \]
 
 Thus, using lemma \ref{lem:incidence-union-lower-bound} 

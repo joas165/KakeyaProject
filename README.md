@@ -1,6 +1,8 @@
 # KakeyaProject
 
-The current manuscript is [KakeyaNinety139](Tex-files/KakeyaNinety139.tex). Its distance-based proof bounds the $p$-th moment by a constant times $(\log N)^2$, where $p=n/(n-1)$. The Lean development proves the incidence-union inequality, distance decay for shared incidences with common-parent hits, transverse pair counting for separated centers, and the logarithmic estimate for the truncated distance integral.
+The current manuscript is [KakeyaNinety146](Tex-files/KakeyaNinety146.tex). Its distance-based proof bounds the $p$-th moment by a constant times $(\log N)^2$, where $p=n/(n-1)$. The Lean development proves the incidence-union inequality, distance decay for shared incidences with common-parent hits, transverse pair counting for separated centers, and the logarithmic estimate for the truncated distance integral.
+
+[Ninety146ShortDistance.lean](Kakeya/Ninety146ShortDistance.lean) proves the manuscript's short-distance cylinder count and its incidence-overlap bound as `short_distance_cylinder_count` and `short_distance_incidence_overlap`.
 
 The conditional endpoint in [Ninety139Endpoint.lean](Kakeya/Ninety139Endpoint.lean) is `TubeFamily.logarithmic_squared_norm_bound_of_distance_split`. It uses cutoff separation, pairwise overlap and counting bounds, and a logarithmic budget on the regular retained pieces at the large dyadic levels. Applying this result unconditionally would require deriving these hypotheses for those pieces from the tube-family assumptions.
 
