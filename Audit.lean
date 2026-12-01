@@ -618,3 +618,16 @@ the geometric, counting, and analytic declarations used throughout the project.
 #print axioms Kakeya.Ninety109.TubeFamily.two_piece_overlap_of_common_parent
 #print axioms Kakeya.Ninety109.TubeFamily.logarithmic_squared_norm_bound_of_orderedOverlap
 #print axioms Kakeya.Ninety109.TubeFamily.logarithmic_squared_norm_bound_of_distance_split
+
+-- KakeyaNinety146: short-distance cylinder count and incidence overlap.
+#print axioms Kakeya.Ninety109.short_distance_cylinder_count
+#print axioms Kakeya.Ninety109.short_distance_incidence_overlap
+
+-- KakeyaNinety148, global tube–ball pairs.
+#print axioms Kakeya.Ninety148.exists_global_vitali_cells
+#print axioms Kakeya.Ninety148.exists_point_incidences
+#print axioms Kakeya.Ninety148.retained_mass_eq
+#print axioms Kakeya.Ninety148.GlobalVitaliLevel.of_partition
+#print axioms Kakeya.Ninety148.retained_count
+#print axioms Kakeya.Ninety148.logarithmic_squared_moment_of_global_vitali
+#print axioms Kakeya.Ninety148.logarithmic_squared_norm_of_global_vitali

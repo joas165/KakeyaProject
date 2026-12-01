@@ -1,6 +1,14 @@
 # KakeyaProject
 
-The current manuscript is [KakeyaNinety139](Tex-files/KakeyaNinety139.tex). Its distance-based proof bounds the $p$-th moment by a constant times $(\log N)^2$, where $p=n/(n-1)$. The Lean development proves the incidence-union inequality, distance decay for shared incidences with common-parent hits, transverse pair counting for separated centers, and the logarithmic estimate for the truncated distance integral.
+The current manuscript is [KakeyaNinety148](Tex-files/KakeyaNinety148.tex). The corresponding Lean module constructs disjoint measurable cells from a finite equal-radius ball cover. Intersecting the greedy gains with those cells preserves their captured mass. Each positive-mass piece supplies a representative point and exactly $q$ tubes through that point. The incidence second moment then bounds the number of retained tube–ball pairs directly. [Ninety148GlobalVitali.lean](Kakeya/Ninety148GlobalVitali.lean)
+
+Import `Kakeya.Ninety148GlobalVitali` to use this route independently of the earlier Hall development.
+
+The conditional endpoints `logarithmic_squared_moment_of_global_vitali` and `logarithmic_squared_norm_of_global_vitali` give bounds of order $(\log(2N))^2$ for the $p$-th moment and $(\log(2N))^{2/p}$ for the norm with $p=n/(n-1)$. Their inputs include the finite ball cover or its resulting cells, greedy mass capture, localized piece volume, and total incidence overlap. The overlap hypothesis includes distinct labels attached to the same global ball. The manuscript's cylinder packing argument assumes a disjoint cylinder per retained label, so applying it to these pairs requires an additional argument controlling the multiplicity of labels per ball and relating the balls to the cylinders.
+
+## Earlier distance estimates
+
+[Ninety146ShortDistance.lean](Kakeya/Ninety146ShortDistance.lean) proves the manuscript's short-distance cylinder count and its incidence-overlap bound as `short_distance_cylinder_count` and `short_distance_incidence_overlap`.
 
 The conditional endpoint in [Ninety139Endpoint.lean](Kakeya/Ninety139Endpoint.lean) is `TubeFamily.logarithmic_squared_norm_bound_of_distance_split`. It uses cutoff separation, pairwise overlap and counting bounds, and a logarithmic budget on the regular retained pieces at the large dyadic levels. Applying this result unconditionally would require deriving these hypotheses for those pieces from the tube-family assumptions.
 
@@ -44,4 +52,4 @@ lake build
 lake env lean Audit.lean
 ```
 
-The [audit](Audit.lean) prints the axiom dependencies of both endpoints and the distance estimates.
+The [audit](Audit.lean) prints the axiom dependencies of the endpoints and the distance estimates.
