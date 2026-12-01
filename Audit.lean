@@ -622,3 +622,12 @@ the geometric, counting, and analytic declarations used throughout the project.
 -- KakeyaNinety146: short-distance cylinder count and incidence overlap.
 #print axioms Kakeya.Ninety109.short_distance_cylinder_count
 #print axioms Kakeya.Ninety109.short_distance_incidence_overlap
+
+-- KakeyaNinety148, global tube–ball pairs.
+#print axioms Kakeya.Ninety148.exists_global_vitali_cells
+#print axioms Kakeya.Ninety148.exists_point_incidences
+#print axioms Kakeya.Ninety148.retained_mass_eq
+#print axioms Kakeya.Ninety148.GlobalVitaliLevel.of_partition
+#print axioms Kakeya.Ninety148.retained_count
+#print axioms Kakeya.Ninety148.logarithmic_squared_moment_of_global_vitali
+#print axioms Kakeya.Ninety148.logarithmic_squared_norm_of_global_vitali
