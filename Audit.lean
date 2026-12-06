@@ -631,3 +631,22 @@ the geometric, counting, and analytic declarations used throughout the project.
 #print axioms Kakeya.Ninety148.retained_count
 #print axioms Kakeya.Ninety148.logarithmic_squared_moment_of_global_vitali
 #print axioms Kakeya.Ninety148.logarithmic_squared_norm_of_global_vitali
+
+-- KakeyaNinety152, occupied cylinders and representative shell overlap.
+#print axioms Kakeya.Ninety152.shell_card_le
+#print axioms Kakeya.Ninety152.overlap_le_of_shells
+#print axioms Kakeya.Ninety152.long_shell_weights_le
+#print axioms Kakeya.Ninety152.CylinderLevel.of_assignment
+#print axioms Kakeya.Ninety152.CylinderLevel.overlap_card_lt
+#print axioms Kakeya.Ninety152.CylinderLevel.overlap_of_separated_shells
+#print axioms Kakeya.Ninety152.CylinderLevel.mass_bound
+#print axioms Kakeya.Ninety152.CylinderLevel.level_budget
+#print axioms Kakeya.Ninety152.unit_level_budget
+#print axioms Kakeya.Ninety152.logarithmic_squared_norm_of_cylinders
+
+-- KakeyaNinety153, concrete pair geometry, cylinder volumes and shell budgets.
+#print axioms Kakeya.Ninety109.TubeFamily.two_point_overlap_all
+#print axioms Kakeya.Ninety153.exact_piece_localized
+#print axioms Kakeya.Ninety153.cylinderLevel_of_pair_overlap
+#print axioms Kakeya.Ninety153.overlap_of_manuscript_shells
+#print axioms Kakeya.Ninety153.logarithmic_squared_norm_of_tube_family

@@ -1,0 +1,452 @@
+
+\documentclass[11pt, letterpaper]{amsart}
+
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+% Theorem environments
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+
+% Custom commands
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Sn}{S^{n-1}}
+\newcommand{\Tdo}{T^{\delta}_{\omega}}
+\newcommand{\Sph}{\mathbb{S}^{n-1}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\range}{\operatorname{range}}
+\newcommand{\rep}{\operatorname{rep}}
+\newcommand{\LowerIncidence}{\operatorname{LowerIncidence}}
+
+\title{The Kakeya Maximal Function Conjecture and the Dyadic Bound}
+
+\author{Johan Aspegren}
+\email{jaspegren@outlook.com}
+\date{October 29, 2026}
+
+\subjclass[2020]{Primary 42B37; Secondary 28A75}
+\keywords{Kakeya Conjecture, Harmonic Analysis, Incidence Geometry}
+
+\begin{document}
+	
+	\begin{abstract}
+        
+        	We study the Kakeya tube sum in \(\mathbb R^n\) by covering each dyadic
+        	multiplicity level with short cylinders and choosing one point per cylinder.
+        	Counting the tubes shared by pairs of these points proves the
+        	\(L^{n/(n-1)}\) estimate.  
+    \end{abstract}
+	
+	\maketitle
+	
+	\tableofcontents
+	
+	\section{Introduction}
+	%------------------------------------------------------------
+	
+	We define a line $l_i$ as
+	\[
+	l_i := \{ y \in \R^n \mid \exists t \in \R,\ y = a_i + t\omega_i \},
+	\]
+	where $\omega_i \in S^{n-1}.$
+	We define the $\delta$-tubes as $\delta$-neighborhoods of lines on $B(0,1)$ that
+	intersect the ball $B(0, 1/2)$:
+	\[
+	T^{\delta}_i := \{ x \in B(0,1) \mid |x - y| < \delta,\ y \in l_i
+	\text{ and } B(0,1/2) \cap l_i \neq \emptyset \}.
+	\]
+	So that lengths of our $\delta$-tubes are bounded also from below. The
+	\emph{order of intersection} is defined as the number of tubes intersecting in an
+	intersection. We define $A \lesssim B$ to mean that there exists a constant $C_n$
+	depending only on $n$ such that $A \leq C_n B$. We say that tubes are
+	$\delta$-\emph{separated} if their angles are $\delta$-separated. Moreover, let
+	$f \in L^1_{\mathrm{loc}}(\R^n)$. For each tube in $B(0,1)$ define $a$ as its
+	center of mass. Define the \emph{Kakeya maximal function}
+	\[
+	f^*_\delta : S^{n-1} \to \R \quad \text{via} \quad
+	f^*_\delta(\omega) = \sup_{a \in \R^n} \frac{1}{|T^{\delta}_\omega(a)|}
+	\int_{T^{\delta}_\omega(a)} |f(y)|\, dy.
+	\]
+	In this paper any constant can depend on dimension $n$. In the study of the Kakeya
+	maximal function conjecture we are aiming at the following bounds:
+	\begin{equation}\label{eq:maxfunc}
+		\| f^*_\delta \|_p \leq C_\epsilon \delta^{-n/p + 1 - \epsilon} \| f \|_p,
+	\end{equation}
+	for all $\epsilon > 0$ and some $n \leq p \leq \infty$. A very important
+	reformulation of the problem by Tao is the following. A bound of the form
+	\eqref{eq:maxfunc} follows from a bound of the form
+	\begin{equation}\label{eq:tao}
+		\left\| \sum_{\omega \in \Omega} \mathbf{1}_{T_\omega(a_\omega)}(x) \right\|_{p/(p-1)}
+		\leq C_\epsilon \delta^{-n/p + 1 - \epsilon},
+	\end{equation}
+	for all $\epsilon > 0$, and for any set of $N \leq \delta^{1-n}$ $\delta$-separated
+	$\delta$-tubes. See for example \cite{Kroc} or \cite{Tao99}. It is enough to
+	consider the case $p = n$ and the rest of the cases will follow via interpolation
+	\cite{Kroc, Tao99}. In this paper any constant can depend on dimension $n$. Our
+	main theorem is the following.
+	
+	\begin{theorem}[Tube-sum estimate]\label{thm:main}
+        Let \(n\ge3\), \(0<\delta\le1\), and let \(N\ge2\) tubes as
+        above have \(\delta\)-separated directions.
+        Then
+        \[
+        \left\|\sum_{a=1}^N\mathbf{1}_{T_a^\delta}\right\|_{n/(n-1)}
+          \lesssim_n (\ln N)^{2(n-1)/n}.
+        \]
+\end{theorem}
+	
+	The case $n = 2$ of the Kakeya maximal function conjecture is well known to be
+	true \cite{Kroc}. The case $n = 1$ is trivial.
+	A formalization project for this paper in Lean 4 is available at
+	\cite{Aspegren2026Lean}.
+	%------------------------------------------------------------
+	\section{Previously Known Results}
+	%------------------------------------------------------------
+	
+	We will use the following bound for the pairwise intersections of $\delta$-tubes.
+	
+	\begin{lemma}[C\'ordoba]\label{lem:cordoba}
+		For any pair of directions $\omega_i, \omega_j \in S^{n-1}$ and any pair of
+		points $a, b \in \R^n \cap B(0,1)$, we have
+		\[
+		|T^{\delta}_{\omega_i}(a) \cap T^{\delta}_{\omega_j}(b)|
+		\lesssim \frac{\delta^n}{|\omega_i - \omega_j|}.
+		\]
+	\end{lemma}
+	
+	A proof can be found for example in \cite{Kroc}. For any (spherical) cap
+	$\Omega \subset S^{n-1}$ with $|\Omega| \gtrsim \delta^{n-1}$, $\delta > 0$,
+	define its $\delta$-\emph{entropy} $N_\delta(\Omega)$ as the maximum possible
+	cardinality of a $\delta$-separated subset of $\Omega$.
+	
+	\begin{lemma}\label{lem:entropy}
+		In the notation just defined,
+		\[
+		N_\delta(\Omega) \sim \frac{|\Omega|}{\delta^{n-1}}.
+		\]
+	\end{lemma}
+	
+	Again, a proof can essentially be found in \cite{Kroc}.
+	
+	\section{The Generalized Lemma}
+	%-------------------------------------------------------
+	
+	For the Kakeya set define the  dyadic level sets as 
+	\[
+	F_m := \left\{ x \in \R^n \;\middle|\; 2^{m} \leq \sum_{i=1}^{N}
+	\mathbf{1}_{T_i}(x) < 2^{m+1} \right\}.
+	\]
+	
+	\begin{lemma}[Generalized C\'ordoba lemma] \label{lem:corgeneralized}
+		We have 
+		
+		\[
+		\bigcap_{i=1}^{\sim 2^{k}} T_i^{\delta} \subset B(a,C2^{-k/(n-1)})  
+		\]
+	\end{lemma}
+	
+	\begin{proof}
+		Let us suppose that
+		\[
+		2^k=\delta^{-\beta},
+		\qquad 0<\beta\leq n-1,
+		\]
+		and let us suppose that a tube $T_j$ intersecting
+		$T_i\cap E_{2^k}$ has its direction outside of a cap of size
+		$\sim\delta^{n-1-\beta}$ on the unit sphere. Then the angle between
+		$T_j$ and $T_i$ is greater than $\sim\delta^{1-\beta/(n-1)}$.
+		Thus, the intersection 
+		$\bigcap_{i=1}^{2^k}T_i \subset T_i \cap T_j \subset B(a,C2^{-k/(n-1)}).$ 
+		So we can suppose that the directions in the intersection
+		$E_{2^k}\cap T_i\cap T_j$ belong to a cap of size
+		$\sim\delta^{n-1-\beta}$. However, the cap contains $2^k$ tube
+		directions. 
+		Thus, for any tube $T_i$ in the intersection, there exists
+		a tube $T_j$ such that the angle between $T_i$ and $T_j$ is
+		$\sim\delta^{1-\beta/(n-1)}$ and again \\ $\bigcap_{i=1}^{2^k}T_i \subset T_i \cap T_j \subset B(a,C2^{-k/(n-1)})$ is valid.
+		Thus we proved the lemma \ref{lem:corgeneralized}.
+		
+		
+	\end{proof}
+	
+	
+	
+	\section{A Combinatorial Approach to the Kakeya Maximal Function Theorem}
+\label{sec:cylinder-proof}
+
+We use the tubes defined in the introduction. Since they lie in
+\(B(0,1)\), their lengths are uniformly bounded and
+\(|T_a^\delta|\lesssim_n\delta^{n-1}\). Write
+\[
+ F(x)=\sum_{a=1}^N\mathbf{1}_{T_a^\delta}(x),\qquad p=\frac n{n-1}.
+\]
+\subsection*{Step 1. Decompose by multiplicity}
+For each dyadic integer \(1\le q\le N\), put \(E_q=\{x:q\le F(x)<2q\}\).
+Since \(q^p\le F^p<(2q)^p\) on this set,
+\[
+ \|F\|_p^p\asymp_n
+ \sum_{m=0}^{\lfloor\log_2N\rfloor}(2^m)^p|E_{2^m}|.
+\]
+
+The level \(q=1\) contributes at most
+\(\int F=\sum_a |T_a^\delta|\lesssim_n N\delta^{n-1}\lesssim_n1\)
+by spherical direction packing. Below, fix a nonempty level with \(q\ge2\).
+
+\subsection*{Step 2. Split each level into disjoint intersections}
+For \(S\subseteq\{1,\ldots,N\}\), put
+\[
+ E_{q,S}=\{x\in E_q:\{a:x\in T_a^\delta\}=S\},\qquad
+ E_q=\bigsqcup_{q\le |S|<2q}E_{q,S}.
+\]
+Each point in an exact intersection has the same tube indices.
+
+\subsection*{Step 3. Group the intersections into cylindrical pieces}
+Fix \(\rho=c_n q^{-1/(n-1)}\), with \(c_n>0\) fixed.
+By Lemma~\ref{lem:corgeneralized}, each exact intersection lies in
+a ball of radius \(O_n(q^{-1/(n-1)})\) and in each of its defining
+tubes. Projecting the ball onto one such tube axis bounds the required
+axial length. Choose \(c_n\) to absorb the dimensional constant.
+Assign each nonempty \(E_{q,S}\) in its entirety to a cylinder
+containing it, of length at most \(\rho\) and cross-sectional radius
+comparable to \(\delta\). Several exact intersections may be assigned
+to one cylinder. The occupied cylinders \(C_1,\ldots,C_R\) may overlap.
+Their union covers \(E_q\), and \(|C_j|\lesssim_n\rho\delta^{n-1}\).
+
+\subsection*{Step 4. Reduce the problem to counting pieces}
+Choose \(x_j\) from an exact intersection assigned to \(C_j\).
+It suffices to prove \(R\lesssim_n (N/q)\log(2N)\).
+Indeed, \(q^{p-1}\rho=c_n\), so this count gives
+\[
+ q^p|E_q|\lesssim_n q^pR\rho\delta^{n-1}
+ \lesssim_n N\delta^{n-1}\log(2N)\lesssim_n\log(2N).
+\]
+
+\subsection*{Step 5. Apply inclusion--exclusion to the representatives}
+Let \(I_j=\{a:x_j\in T_a^\delta\}\), so \(q\le|I_j|<2q\). Write
+\[
+ S=\sum_j|I_j|,\qquad P=\sum_{i<j}|I_i\cap I_j|.
+\]
+Two-term inclusion--exclusion gives
+\(qR\le S\le |\bigcup_j I_j|+P\le N+P\).
+
+\subsection*{Step 6. Identify the overlap estimate}
+Split the total overlap at distance \(\rho\). We seek
+\(P\lesssim_n qR\log(2N)\). Step 8 states the short-distance input and
+Step 9 proves the long-distance bound from shell separation.
+
+\subsection*{Step 7. Estimate the overlap for two points}
+Put \(D_{ij}=|x_i-x_j|\). For \(D_{ij}>0\),
+\[
+ |I_i\cap I_j|\le\min\{|I_i|,|I_j|,C_nD_{ij}^{1-n}\}.
+\]
+For \(D_{ij}\ge4\delta\), the displacement perpendicular to any common
+tube axis has length at most \(2\delta\). The common tube axis therefore lies
+in one of two antipodal caps of angular radius \(O(\delta/D_{ij})\).
+Direction packing gives \(O_n((1+D_{ij}^{-1})^{n-1})=O_n(D_{ij}^{1-n})\),
+since \(D_{ij}\le2\). For \(0<D_{ij}<4\delta\) the total count
+\(N\lesssim_n\delta^{1-n}\) suffices.
+
+\subsection*{Step 8. Short-distance overlap}
+Write \(m_{ij}=|I_i\cap I_j|\) and set
+\[
+ b=\min\{\rho,\delta q^{1/(n-1)}\}.
+\]
+We first bound the overlap on \(\delta\le D_{ij}<b\). Split this
+range into shells with inner radii \(s=2^h\delta<b\), \(h\ge0\).
+For a fixed shell and root \(i\), let
+\[
+ J_i(s)=\{j>i:m_{ij}>0,\ s\le D_{ij}<\min(2s,b)\}.
+\]
+Assume that \(|x_j-x_\ell|\ge cs\) for distinct \(j,\ell\in J_i(s)\),
+where \(0<c\le1\) depends only on \(n\). The open balls
+\(B(x_j,cs/2)\), \(j\in J_i(s)\), are pairwise disjoint.
+Since \(|x_j-x_i|<2s\), they all lie in \(B(x_i,2s+cs/2)\).
+Comparison of volumes gives
+\[
+ |J_i(s)|\le \frac{(2s+cs/2)^n}{(cs/2)^n}=(1+4/c)^n.
+\]
+Each pair contributes at most \(|I_i|<2q\). Summing over the
+\(R\) roots therefore bounds the overlap in one shell by \(O_n(qR)\).
+The condition \(2^h\delta<b\le\delta q^{1/(n-1)}\) allows at most
+\(\lceil(\log_2 q)/(n-1)\rceil\) shells, so
+\[
+ \sum_{\substack{i<j\\\delta\le D_{ij}<b}}m_{ij}
+ \lesssim_n qR\log(2q).
+\]
+
+For the full range \(D_{ij}<\rho\), the remaining geometric input is
+\[
+ \sum_{\substack{i<j\\D_{ij}<\min(\delta,\rho)}}m_{ij}
+ +\sum_{\substack{i<j\\b\le D_{ij}<\rho}}m_{ij}
+ \lesssim_n qR\log(2N).
+\]
+The latter sum is empty if \(b=\rho\). Adding this input to the
+shell estimate and using \(q\le N\) gives
+\[
+ P_{<\rho}=\sum_{\substack{i<j\\D_{ij}<\rho}}m_{ij}
+ \lesssim_n qR\log(2N).
+\]
+
+\subsection*{Step 9. Pack the contributing points on each dyadic shell}
+\begin{lemma}[Packing at the radius of a shell]
+Suppose every closed ball of radius \(2s\) in a metric space can be
+covered by at most \(C\) closed balls of radius \(s\). In the shell
+\(r\le d(x,x_0)\le 2r\), a set with pairwise distances at least
+\(cr\), where \(r>0\) and \(0<c\le1\), has size at most
+\(C^{\lfloor\log_2(4/c)\rfloor+1}\). In \(\mathbb R^n\) its size
+is at most \(M_{n,c}=(4/c+1)^n-(2/c-1)^n\).
+\end{lemma}
+\begin{proof}
+Set \(m=\lfloor\log_2(4/c)\rfloor+1\). Iterating the covering
+property \(m\) times covers the outer ball by at most \(C^m\) balls
+of diameter at most \(4r/2^m<cr\). Each contains at most one point.
+In Euclidean space, the open balls of radius \(cr/2\) around the
+points are disjoint and lie between radii \((1-c/2)r\) and
+\((2+c/2)r\) about \(x_0\). Dividing this annular volume by the
+volume of one ball gives \(M_{n,c}\).
+\end{proof}
+
+Set \(t_k=2^k\rho\) for \(k\ge0\), and define
+\[
+ J_{i,k}=\{j>i:t_k\le D_{ij}<2t_k,\ I_i\cap I_j\ne\varnothing\}.
+\]
+\begin{corollary}[Long-distance overlap under shell separation]
+Suppose that for some fixed \(0<c\le1\) depending only on \(n\),
+\[
+ |x_j-x_\ell|\ge c t_k
+ \qquad(j,\ell\in J_{i,k},\ j\ne\ell)
+\]
+for every \(i,k\). Then \(P_{\ge\rho}\lesssim_n R\rho^{1-n}\asymp_n Rq\),
+where \(P_{\ge\rho}=P-P_{<\rho}\).
+\end{corollary}
+\begin{proof}
+Apply the lemma with center \(x_i\) and radius \(t_k\) to get
+\(|J_{i,k}|\le M_{n,c}\). In particular, the shell count over both
+labels satisfies \(\sum_i |J_{i,k}|\le M_{n,c}R\).
+Step 7 bounds each overlap in this shell by \(C_n t_k^{1-n}\). Hence
+\[
+ P_{\ge\rho}
+ =\sum_{k\ge0}\sum_{i=1}^R\sum_{j\in J_{i,k}} |I_i\cap I_j|
+ \le C_n M_{n,c} R\sum_{k\ge0}(2^k\rho)^{1-n}
+ =\frac{C_n M_{n,c}}{1-2^{1-n}}R\rho^{1-n}.
+\]
+\end{proof}
+
+\subsection*{Step 10. Count the cylinders and sum the levels}
+Fix a dyadic level \(q\ge2\). Under the geometric hypotheses of
+Steps 8 and 9,
+\[
+ P=P_{<\rho}+P_{\ge\rho}\lesssim_n qR\log(2N)+qR
+ \lesssim_n qR\log(2N).
+\]
+For
+\(d(a)=\#\{j:a\in I_j\}\), double counting gives
+\(\sum_a d(a)=S\) and \(\sum_a\binom{d(a)}2=P\).
+Since \(qR\le S<2qR\) when \(R>0\), Cauchy--Schwarz yields
+\[
+ (qR)^2\le S^2\le N\sum_a d(a)^2
+ =N(S+2P)\lesssim_n NqR\log(2N).
+\]
+Division by \(qR\) gives \(R\lesssim_n (N/q)\log(2N)\);
+the empty case is immediate. Substituting into the cover estimate gives
+\[
+ q^p|E_q|\lesssim_n q^p R\rho\delta^{n-1}
+ \lesssim_n (q^{p-1}\rho)(N\delta^{n-1})\log(2N)
+ \lesssim_n\log(2N).
+\] Summing over the
+\(O(\log(2N))\) levels, including the level \(q=1\) from Step 1, gives
+\[
+ \|F\|_p^p\lesssim_n (\log(2N))^2,\qquad
+ \|F\|_p\lesssim_n (\ln N)^{2(n-1)/n},
+\]
+since \(N\ge2\).
+
+
+
+	\section*{Acknowledgments}
+	
+	The author used ChatGPT, Grok, Gemini, and Anthropic's Claude, to assist with
+	mathematical discussions, proof review, LaTeX
+	preparation, and Lean 4 formalization.
+	The mathematical arguments and responsibility
+	for their correctness remain with the author.
+	
+	\begin{thebibliography}{3}
+		
+		\bibitem{Aspegren2026Lean}
+		J. Aspegren,
+		\emph{KakeyaProject: Formalization of the Kakeya maximal function argument in Lean 4},
+		GitHub repository, 2026.
+		\url{https://github.com/joas165/KakeyaProject}.
+		
+		
+		\bibitem{Kroc}
+		
+		{\scshape Kroc, E.} 
+		
+		The Kakeya problem. 
+		
+		Available at 
+		
+		\url{http://ekroc.weebly.com/uploads/2/1/6/3/21633182/mscessay-final.pdf}.
+		
+		\bibitem{vanLintWilson}
+		J. H. van Lint and R. M. Wilson,
+		\textit{A Course in Combinatorics},
+		2nd ed., Cambridge University Press, 2001.
+		
+		\bibitem{Matousek}
+		J. Matou\v{s}ek,
+		\textit{Lectures on Discrete Geometry},
+		Graduate Texts in Mathematics, Vol. 212,
+		Springer, New York, 2002.
+		
+		\bibitem{Tao99}
+		
+		{\scshape Tao, Terence.}
+		
+		Lecture notes for harmonic analysis course. 
+		
+		University of California, Los Angeles, 1999. 
+		
+		Available at 
+		
+		\url{http://math.ucla.edu/~tao/254b.1.99s/}.
+		
+		
+		
+		
+	\end{thebibliography}
+	
+	
+	\end{document}
+	
+	\backmatter
+	
+	\section*{Declarations}
+	
+	\bmhead{Funding}
+	
+	The author received no funding for this work.
+	
+	\bmhead{Conflict of interest/Competing interests}
+	
+	The author declares no conflict of interest.
+	
+	\bmhead{Ethics approval and consent to participate}
+	
+	Not applicable.
+	
+	\bmhead{Consent for publication}
+	
+	Not applicable.
+	
+	\bmhead{Data availability}
+	
+	Not applicable.

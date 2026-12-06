@@ -1,10 +1,10 @@
 # KakeyaProject
 
-The current manuscript is [KakeyaNinety148](Tex-files/KakeyaNinety148.tex). The corresponding Lean module constructs disjoint measurable cells from a finite equal-radius ball cover. Intersecting the greedy gains with those cells preserves their captured mass. Each positive-mass piece supplies a representative point and exactly $q$ tubes through that point. The incidence second moment then bounds the number of retained tube–ball pairs directly. [Ninety148GlobalVitali.lean](Kakeya/Ninety148GlobalVitali.lean)
+The current manuscript is [KakeyaNinety153](Tex-files/KakeyaNinety153.tex). Import `Kakeya.Ninety153Endpoint` for `Kakeya.Ninety153.logarithmic_squared_norm_of_tube_family`, which bounds the Lebesgue $L^p$ norm by a constant times $(\log(2N))^{2/p}$ with $p=n/(n-1)$. [Ninety153Endpoint.lean](Kakeya/Ninety153Endpoint.lean)
 
-Import `Kakeya.Ninety148GlobalVitali` to use this route independently of the earlier Hall development.
+For a `TubeFamily` with $\delta\le1$, the route derives the pairwise incidence bound, localizes each exact membership piece inside an original tube intersected with a ball, and proves the volume bounds for the pieces and the unit level. It constructs and sums the short and long dyadic shells. The remaining geometric hypotheses are separation of contributing representatives on each shell and the overlap bound on the two residual short-distance intervals. [Ninety153Shells.lean](Kakeya/Ninety153Shells.lean)
 
-The conditional endpoints `logarithmic_squared_moment_of_global_vitali` and `logarithmic_squared_norm_of_global_vitali` give bounds of order $(\log(2N))^2$ for the $p$-th moment and $(\log(2N))^{2/p}$ for the norm with $p=n/(n-1)$. Their inputs include the finite ball cover or its resulting cells, greedy mass capture, localized piece volume, and total incidence overlap. The overlap hypothesis includes distinct labels attached to the same global ball. The manuscript's cylinder packing argument assumes a disjoint cylinder per retained label, so applying it to these pairs requires an additional argument controlling the multiplicity of labels per ball and relating the balls to the cylinders.
+For a different cylinder assignment, `overlap_of_manuscript_shells` takes the supplied `CylinderLevel` and derives the representative overlap estimate used by `logarithmic_squared_norm_of_cylinders`. [Ninety152Cylinders.lean](Kakeya/Ninety152Cylinders.lean)
 
 ## Earlier distance estimates
 
