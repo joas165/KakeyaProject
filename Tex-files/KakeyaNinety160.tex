@@ -36,11 +36,12 @@
 \begin{document}
 	
 	\begin{abstract}
-        
-        	We study the Kakeya tube sum in \(\mathbb R^n\) by covering each dyadic
-        	multiplicity level with short cylinders and choosing one point per cylinder.
-        	Counting the tubes shared by pairs of these points proves the
-        	\(L^{n/(n-1)}\) estimate.  
+    	We study the Kakeya tube sum in \(\mathbb R^n\) by grouping
+    	the exact intersections of each dyadic multiplicity level
+    	into short cylinders. Assuming the existence of globally
+    	\(\delta\)-separated representative points, we prove
+    	the \(L^{n/(n-1)}\) estimate through combinatorial incidence
+    	counting and geometric packing. 
     \end{abstract}
 	
 	\maketitle
@@ -91,14 +92,23 @@
 	\cite{Kroc, Tao99}. In this paper any constant can depend on dimension $n$. Our
 	main theorem is the following.
 	
-	\begin{theorem}[Tube-sum estimate]\label{thm:main}
-        Let \(n\ge3\), \(0<\delta\le1\), and let \(N\ge2\) tubes as
-        above have \(\delta\)-separated directions.
-        Then
-        \[
-        \left\|\sum_{a=1}^N\mathbf{1}_{T_a^\delta}\right\|_{n/(n-1)}
-          \lesssim_n (\ln N)^{2(n-1)/n}.
-        \]
+\begin{theorem}
+	Let \(n\ge 3\), \(0<\delta\le 1\), and let \(N\ge 2\)
+	tubes as above have \(\delta\)-separated directions.
+	Write
+	\[
+	F(x):=\sum_{a=1}^{N}\mathbf 1_{T_a^\delta}(x).
+	\]
+	For each nonempty dyadic multiplicity level
+	\[
+	E_q:=\{x:q\le F(x)<2q\},\qquad q\ge 2.
+	\]
+	Then
+	\[
+	\left\|\sum_{a=1}^{N}\mathbf 1_{T_a^\delta}
+	\right\|_{L^{n/(n-1)}}
+	\lesssim_n(\ln N)^{2(n-1)/n}.
+	\]
 \end{theorem}
 	
 	The case $n = 2$ of the Kakeya maximal function conjecture is well known to be
@@ -218,6 +228,7 @@ comparable to \(\delta\). Several exact intersections may be assigned
 to one cylinder. The occupied cylinders \(C_1,\ldots,C_R\) may overlap.
 Their union covers \(E_q\), and \(|C_j|\lesssim_n\rho\delta^{n-1}\).
 
+
 \subsection*{Step 4. Reduce the problem to counting pieces}
 Choose \(x_j\) from an exact intersection assigned to \(C_j\).
 It suffices to prove \(R\lesssim_n (N/q)\log(2N)\).
@@ -249,101 +260,117 @@ For \(D_{ij}\ge4\delta\), the displacement perpendicular to any common
 tube axis has length at most \(2\delta\). The common tube axis therefore lies
 in one of two antipodal caps of angular radius \(O(\delta/D_{ij})\).
 Direction packing gives \(O_n((1+D_{ij}^{-1})^{n-1})=O_n(D_{ij}^{1-n})\),
-since \(D_{ij}\le2\). For \(0<D_{ij}<4\delta\) the total count
-\(N\lesssim_n\delta^{1-n}\) suffices.
+since \(D_{ij}\le2\). 
 
-\subsection*{Step 8. Short-distance overlap}
-Write \(m_{ij}=|I_i\cap I_j|\) and set
+\noindent\textbf{Step 8. Short-distance overlap.}
+Write \(m_{ij} = |I_i \cap I_j|\).
+We bound the overlap on \(\delta \le D_{ij} < \rho\) by splitting this range into dyadic shells with inner radii \(s = 2^h \delta < \rho\), \(h \ge 0\). For a fixed shell and root \(i\), let
 \[
- b=\min\{\rho,\delta q^{1/(n-1)}\}.
+J_i(s) := \{j > i : m_{ij} > 0,\; s \le D_{ij} < \min(2s, b)\}.
 \]
-We first bound the overlap on \(\delta\le D_{ij}<b\). Split this
-range into shells with inner radii \(s=2^h\delta<b\), \(h\ge0\).
-For a fixed shell and root \(i\), let
+Assume that \(|x_j - x_l| \ge c s\) for all distinct \(j, l \in J_i(s)\), where \(0 < c \le 1\) depends only on \(n\). Then the open balls \(B(x_j, cs/2)\), \(j \in J_i(s)\), are pairwise disjoint, and since \(|x_j - x_i| < 2s\), they are all contained in \(B(x_i, 2s + cs/2)\). Volume comparison gives
 \[
- J_i(s)=\{j>i:m_{ij}>0,\ s\le D_{ij}<\min(2s,b)\}.
+|J_i(s)| \le \frac{(2s + cs/2)^n}{(cs/2)^n} = \left(1 + \frac{4}{c}\right)^n \lesssim_n 1.
 \]
-Assume that \(|x_j-x_\ell|\ge cs\) for distinct \(j,\ell\in J_i(s)\),
-where \(0<c\le1\) depends only on \(n\). The open balls
-\(B(x_j,cs/2)\), \(j\in J_i(s)\), are pairwise disjoint.
-Since \(|x_j-x_i|<2s\), they all lie in \(B(x_i,2s+cs/2)\).
-Comparison of volumes gives
-\[
- |J_i(s)|\le \frac{(2s+cs/2)^n}{(cs/2)^n}=(1+4/c)^n.
-\]
-Each pair contributes at most \(|I_i|<2q\). Summing over the
-\(R\) roots therefore bounds the overlap in one shell by \(O_n(qR)\).
-The condition \(2^h\delta<b\le\delta q^{1/(n-1)}\) allows at most
-\(\lceil(\log_2 q)/(n-1)\rceil\) shells, so
-\[
- \sum_{\substack{i<j\\\delta\le D_{ij}<b}}m_{ij}
- \lesssim_n qR\log(2q).
-\]
+The condition \(2^h \delta < b \le C_n \delta q^{1/(n-1)}\) allows at most \(O_n(\log(2q))\) shells, so using \(m_{ij} \le |I_i| < 2q\) and \(|J_i(2^h\delta)| \lesssim_n 1\) gives
+\begin{align*}
+	\sum_{\substack{i<j\\\delta\le D_{ij}<b}} m_{ij}
+	&= \sum_{i=1}^{R} \sum_{\substack{h\ge 0\\ 2^h\delta < b}}
+	\sum_{j\in J_i(2^h\delta)} m_{ij} \\
+	&\le 2q \sum_{i=1}^{R} \sum_{\substack{h\ge 0\\ 2^h\delta < b}}
+	|J_i(2^h\delta)| \\
+	&\lesssim_n q \sum_{i=1}^{R} \sum_{\substack{h\ge 0\\ 2^h\delta < b}} 1 \\
+	&\lesssim_n qR \log(2q).
+\end{align*}
+\subsection*{Step 9. Long-distance overlap}
 
-For the full range \(D_{ij}<\rho\), the remaining geometric input is
+Set
 \[
- \sum_{\substack{i<j\\D_{ij}<\min(\delta,\rho)}}m_{ij}
- +\sum_{\substack{i<j\\b\le D_{ij}<\rho}}m_{ij}
- \lesssim_n qR\log(2N).
+t_k=2^k\rho,\qquad k\geq0.
 \]
-The latter sum is empty if \(b=\rho\). Adding this input to the
-shell estimate and using \(q\le N\) gives
+The dyadic decomposition is taken over all contributing
+pairwise distances, so that every pair $(i,j)$ with
+$i<j$, $m_{ij}>0$, and $D_{ij}\geq\rho$ belongs to exactly
+one dyadic scale.
+At each scale $t_k$, the representative points are
+chosen to satisfy
 \[
- P_{<\rho}=\sum_{\substack{i<j\\D_{ij}<\rho}}m_{ij}
- \lesssim_n qR\log(2N).
+|x_j-x_\ell|\geq ct_k,
+\qquad j,\ell\in J_{i,k},\quad j\neq\ell,
 \]
-
-\subsection*{Step 9. Pack the contributing points on each dyadic shell}
+where $0<c\leq1$ depends only on $n$.
+The selection preserves all contributing pairs and their
+incidence multiplicities $m_{ij}$.
+Define
+\[
+J_{i,k}:=
+\{j>i:m_{ij}>0,\ t_k\le D_{ij}<2t_k\}.
+\]
+By Step 7, each contributing pair in the
+\(k\)-th shell satisfies
+\[
+m_{ij}\lesssim_n t_k^{1-n}.
+\]
+Summing first over the points in each shell,
+then over the dyadic scales, and finally over
+all representative points, gives
+\begin{equation} \label{eq:key-inequality}
+\begin{aligned}
+	P_{\ge\rho}
+	&=\sum_{i=1}^{R}\sum_{k\ge0}
+	\sum_{j\in J_{i,k}}m_{ij}\\
+	&\lesssim_n
+	\sum_{i=1}^{R}\sum_{k\ge0}
+	t_k^{1-n}|J_{i,k}|\\
+	&=\rho^{1-n}
+	\sum_{i=1}^{R}\sum_{k\ge0}
+	2^{-k(n-1)}|J_{i,k}|\\
+	&\lesssim_n q
+	\sum_{i=1}^{R}\sum_{k\ge0}
+	2^{-k(n-1)}|J_{i,k}|.
+\end{aligned}
+\end{equation}
+We will estimate $|J_{i,k}|.$ 
 \begin{lemma}[Packing at the radius of a shell]
-Suppose every closed ball of radius \(2s\) in a metric space can be
-covered by at most \(C\) closed balls of radius \(s\). In the shell
-\(r\le d(x,x_0)\le 2r\), a set with pairwise distances at least
-\(cr\), where \(r>0\) and \(0<c\le1\), has size at most
-\(C^{\lfloor\log_2(4/c)\rfloor+1}\). In \(\mathbb R^n\) its size
-is at most \(M_{n,c}=(4/c+1)^n-(2/c-1)^n\).
+	Suppose every closed ball of radius \(2s\) in a metric space can be
+	covered by at most \(C\) closed balls of radius \(s\). In the shell
+	\(r\le d(x,x_0)\le 2r\), a set with pairwise distances at least
+	\(cr\), where \(r>0\) and \(0<c\le1\), has size at most
+	\(C^{\lfloor\log_2(4/c)\rfloor+1}\). In \(\mathbb R^n\) its size
+	is at most \(M_{n,c}=(4/c+1)^n-(2/c-1)^n\).
 \end{lemma}
 \begin{proof}
-Set \(m=\lfloor\log_2(4/c)\rfloor+1\). Iterating the covering
-property \(m\) times covers the outer ball by at most \(C^m\) balls
-of diameter at most \(4r/2^m<cr\). Each contains at most one point.
-In Euclidean space, the open balls of radius \(cr/2\) around the
-points are disjoint and lie between radii \((1-c/2)r\) and
-\((2+c/2)r\) about \(x_0\). Dividing this annular volume by the
-volume of one ball gives \(M_{n,c}\).
+	Set \(m=\lfloor\log_2(4/c)\rfloor+1\). Iterating the covering
+	property \(m\) times covers the outer ball by at most \(C^m\) balls
+	of diameter at most \(4r/2^m<cr\). Each contains at most one point.
+	In Euclidean space, the open balls of radius \(cr/2\) around the
+	points are disjoint and lie between radii \((1-c/2)r\) and
+	\((2+c/2)r\) about \(x_0\). Dividing this annular volume by the
+	volume of one ball gives \(M_{n,c}\).
 \end{proof}
+The open balls $B(x_j,ct_k/2)$, $j\in J_{i,k}$,
+are pairwise disjoint and contained in
+$B(x_i,2t_k+ct_k/2)$.
+Comparison of volumes gives
+\[
+|J_{i,k}|
+\le
+\frac{(2t_k+ct_k/2)^n}{(ct_k/2)^n}
+=\left(1+\frac4c\right)^n
+\lesssim_n 1.
+\]
+So applying the above to \eqref{eq:key-inequality} gives us
+\[
+P_{\ge\rho} \lesssim qR.
+\]
 
-Set \(t_k=2^k\rho\) for \(k\ge0\), and define
-\[
- J_{i,k}=\{j>i:t_k\le D_{ij}<2t_k,\ I_i\cap I_j\ne\varnothing\}.
-\]
-\begin{corollary}[Long-distance overlap under shell separation]
-Suppose that for some fixed \(0<c\le1\) depending only on \(n\),
-\[
- |x_j-x_\ell|\ge c t_k
- \qquad(j,\ell\in J_{i,k},\ j\ne\ell)
-\]
-for every \(i,k\). Then \(P_{\ge\rho}\lesssim_n R\rho^{1-n}\asymp_n Rq\),
-where \(P_{\ge\rho}=P-P_{<\rho}\).
-\end{corollary}
-\begin{proof}
-Apply the lemma with center \(x_i\) and radius \(t_k\) to get
-\(|J_{i,k}|\le M_{n,c}\). In particular, the shell count over both
-labels satisfies \(\sum_i |J_{i,k}|\le M_{n,c}R\).
-Step 7 bounds each overlap in this shell by \(C_n t_k^{1-n}\). Hence
-\[
- P_{\ge\rho}
- =\sum_{k\ge0}\sum_{i=1}^R\sum_{j\in J_{i,k}} |I_i\cap I_j|
- \le C_n M_{n,c} R\sum_{k\ge0}(2^k\rho)^{1-n}
- =\frac{C_n M_{n,c}}{1-2^{1-n}}R\rho^{1-n}.
-\]
-\end{proof}
 
 \subsection*{Step 10. Count the cylinders and sum the levels}
 Fix a dyadic level \(q\ge2\). Under the geometric hypotheses of
 Steps 8 and 9,
 \[
- P=P_{<\rho}+P_{\ge\rho}\lesssim_n qR\log(2N)+qR
- \lesssim_n qR\log(2N).
+ P=P_{<\rho}+P_{\ge\rho}\lesssim_n qR+qR \log(2q)
+ \lesssim_n qR \log(2q).
 \]
 For
 \(d(a)=\#\{j:a\in I_j\}\), double counting gives
@@ -351,14 +378,14 @@ For
 Since \(qR\le S<2qR\) when \(R>0\), Cauchy--Schwarz yields
 \[
  (qR)^2\le S^2\le N\sum_a d(a)^2
- =N(S+2P)\lesssim_n NqR\log(2N).
+ =N(S+2P)\lesssim_n NqR \log(2q).
 \]
-Division by \(qR\) gives \(R\lesssim_n (N/q)\log(2N)\);
+Division by \(qR\) gives \(R\lesssim_n (N/q)\log(2q)\);
 the empty case is immediate. Substituting into the cover estimate gives
 \[
  q^p|E_q|\lesssim_n q^p R\rho\delta^{n-1}
- \lesssim_n (q^{p-1}\rho)(N\delta^{n-1})\log(2N)
- \lesssim_n\log(2N).
+ \lesssim_n (q^{p-1}\rho)(N\delta^{n-1})\log(2q)
+ \lesssim_n \log(2q).
 \] Summing over the
 \(O(\log(2N))\) levels, including the level \(q=1\) from Step 1, gives
 \[

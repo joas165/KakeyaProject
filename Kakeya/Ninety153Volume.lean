@@ -76,23 +76,27 @@ theorem tube_ball_mass_le (hμ : μ ≤ volume) (t : T) (x : Space (d + 2))
     ENNReal.toReal_ofReal f.positive.le] at hReal
   exact hReal.trans_eq (by unfold tripleRadiusTransverseCoefficient; ring)
 
+/-- A unit tube has mass at most a dimensional constant times `δ^(d + 1)`. -/
+theorem tube_mass_le (hμ : μ ≤ volume) (hδ : f.δ ≤ 1) (t : T) :
+    mass μ (f.tube t) ≤ 3 * tripleRadiusTransverseCoefficient d * f.δ ^ (d + 1) := by
+  classical
+  have hs : f.tube t ⊆ Metric.closedBall (f.center t) (3 / 2) := by
+    rintro _ ⟨a, w, ha, _, hw, rfl⟩
+    rw [Metric.mem_closedBall, dist_eq_norm,
+      show f.center t + a • f.direction t + w - f.center t = a • f.direction t + w by abel]
+    have h := norm_add_le (a • f.direction t) w
+    rw [norm_smul, f.unit, mul_one, Real.norm_eq_abs] at h
+    linarith
+  have h := tube_ball_mass_le f μ hμ t (f.center t) (3 / 2) (by norm_num)
+  rw [Set.inter_eq_left.mpr hs] at h
+  exact h.trans_eq (by ring)
+
 theorem tube_family_mass_sum_le (hμ : μ ≤ volume) (hδ : f.δ ≤ 1) :
     (∑ t, mass μ (f.tube t)) ≤
       3 * tripleRadiusTransverseCoefficient d * (A : ℝ) ^ (d + 1) := by
   classical
-  refine tube_mass_sum_le μ f.tube (d + 1) f.δ _ _ ?_ ?_ f.normalization
-  · exact mul_nonneg (by norm_num) ENNReal.toReal_nonneg
-  · intro t
-    have hs : f.tube t ⊆ Metric.closedBall (f.center t) (3 / 2) := by
-      rintro _ ⟨a, w, ha, _, hw, rfl⟩
-      rw [Metric.mem_closedBall, dist_eq_norm,
-        show f.center t + a • f.direction t + w - f.center t = a • f.direction t + w by abel]
-      have h := norm_add_le (a • f.direction t) w
-      rw [norm_smul, f.unit, mul_one, Real.norm_eq_abs] at h
-      linarith
-    have h := tube_ball_mass_le f μ hμ t (f.center t) (3 / 2) (by norm_num)
-    rw [Set.inter_eq_left.mpr hs] at h
-    exact h.trans_eq (by ring)
+  exact tube_mass_sum_le μ f.tube (d + 1) f.δ _ _
+    (mul_nonneg (by norm_num) ENNReal.toReal_nonneg) (tube_mass_le f μ hμ hδ) f.normalization
 
 /-- A bound for the common incidences of two points yields the ball localization
 of each exact piece of the manuscript's multiplicity band. -/

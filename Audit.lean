@@ -650,3 +650,18 @@ the geometric, counting, and analytic declarations used throughout the project.
 #print axioms Kakeya.Ninety153.cylinderLevel_of_pair_overlap
 #print axioms Kakeya.Ninety153.overlap_of_manuscript_shells
 #print axioms Kakeya.Ninety153.logarithmic_squared_norm_of_tube_family
+
+-- KakeyaNinety159, projected cylinders, shell packing, and the conditional endpoint.
+#print axioms Kakeya.Ninety159.exact_piece_subset_projectedCylinder
+#print axioms Kakeya.Ninety159.cylinderCover
+#print axioms Kakeya.Ninety159.shell_card_le_of_doubling
+#print axioms Kakeya.Ninety159.euclidean_shell_card_le
+#print axioms Kakeya.Ninety159.overlap_of_manuscript_shells_uniform
+#print axioms Kakeya.Ninety159.logarithmic_squared_norm_of_tube_family
+
+-- KakeyaNinety160, middle shell overlap and the full shell endpoint.
+#print axioms Kakeya.Ninety159.middle_overlap_le
+#print axioms Kakeya.Ninety159.cylinderRadius_le_dyadic_mul_delta_of_large_count
+#print axioms Kakeya.Ninety159.tube_family_moment_le_of_small_thickness
+#print axioms Kakeya.Ninety159.overlap_of_full_shells
+#print axioms Kakeya.Ninety159.logarithmic_squared_norm_of_tube_family_of_full_shells

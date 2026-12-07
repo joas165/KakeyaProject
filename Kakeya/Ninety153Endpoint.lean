@@ -46,7 +46,7 @@ noncomputable abbrev cylinderLevel (m : DyadicIndex (Fintype.card T)) :=
       simp)
 
 omit [Nonempty T] in
-private theorem integral_on_support_eq (p : ℝ) (hp : 0 < p) :
+theorem integral_on_support_eq (p : ℝ) (hp : 0 < p) :
     (∫ x, tubeMultiplicity f.tube x ^ p ∂f.supportVolume) =
       ∫ x, tubeMultiplicity f.tube x ^ p ∂volume := by
   have hMeas : MeasurableSet (⋃ i, f.tube i) := MeasurableSet.iUnion f.measurable

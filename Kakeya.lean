@@ -69,4 +69,6 @@ public import Kakeya.Ninety146ShortDistance
 public import Kakeya.Ninety148GlobalVitali
 public import Kakeya.Ninety152Cylinders
 public import Kakeya.Ninety153Endpoint
+public import Kakeya.Ninety159Endpoint
+public import Kakeya.Ninety159ShellPacking
 @[expose] public section

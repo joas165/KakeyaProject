@@ -1,10 +1,12 @@
 # KakeyaProject
 
-The current manuscript is [KakeyaNinety153](Tex-files/KakeyaNinety153.tex). Import `Kakeya.Ninety153Endpoint` for `Kakeya.Ninety153.logarithmic_squared_norm_of_tube_family`, which bounds the Lebesgue $L^p$ norm by a constant times $(\log(2N))^{2/p}$ with $p=n/(n-1)$. [Ninety153Endpoint.lean](Kakeya/Ninety153Endpoint.lean)
+The current manuscript is KakeyaNinety160. Import `Kakeya.Ninety159Endpoint` for `Kakeya.Ninety159.logarithmic_squared_norm_of_tube_family_of_full_shells`. In the project's unit-tube model, the theorem gives a conditional Lebesgue $L^p$ bound of order $(\ln N)^{2/p}$ with $p=n/(n-1)$ and $N\ge2$. [Manuscript](Tex-files/KakeyaNinety160.tex), [Ninety159Endpoint.lean](Kakeya/Ninety159Endpoint.lean)
 
-For a `TubeFamily` with $\delta\le1$, the route derives the pairwise incidence bound, localizes each exact membership piece inside an original tube intersected with a ball, and proves the volume bounds for the pieces and the unit level. It constructs and sums the short and long dyadic shells. The remaining geometric hypotheses are separation of contributing representatives on each shell and the overlap bound on the two residual short-distance intervals. [Ninety153Shells.lean](Kakeya/Ninety153Shells.lean)
+Each exact membership piece fits in a cylinder cut from an original tube. At level $q$, the axial length is $\rho=C_\rho q^{-1/(n-1)}$ and the volume is bounded by a dimensional constant times $\rho\delta^{n-1}$. A cover can assign several exact pieces to one cylinder. Each occupied cylinder has a representative in an assigned piece. [Ninety159Cylinders.lean](Kakeya/Ninety159Cylinders.lean)
 
-For a different cylinder assignment, `overlap_of_manuscript_shells` takes the supplied `CylinderLevel` and derives the representative overlap estimate used by `logarithmic_squared_norm_of_cylinders`. [Ninety152Cylinders.lean](Kakeya/Ninety152Cylinders.lean)
+When $N^2\delta^{n-1}>1$, the endpoint assumes globally $\delta$-separated representatives and separation at the radius of every contributing shell. Step 8 estimates $[\delta,b)$, with cutoff $b=\min(\rho,C\delta q^{1/(n-1)})$. The same dyadic packing and multiplicity bound control the middle interval $[\max(\delta,b),\rho)$ because at most $O(\log N)$ doublings of $\delta$ reach $\rho$. Step 9 estimates $[\rho,\infty)$. For $N^2\delta^{n-1}\le1$, total tube volume and the pointwise multiplicity bound give the endpoint directly. [Ninety159Shells.lean](Kakeya/Ninety159Shells.lean), [Ninety159Middle.lean](Kakeya/Ninety159Middle.lean), [Ninety159Endpoint.lean](Kakeya/Ninety159Endpoint.lean)
+
+Use `logarithmic_squared_norm_of_tube_family` to supply a middle overlap budget directly. The project also proves the metric doubling and Euclidean annular forms of the Step 9 packing lemma. [Ninety159Endpoint.lean](Kakeya/Ninety159Endpoint.lean), [Ninety159ShellPacking.lean](Kakeya/Ninety159ShellPacking.lean)
 
 ## Earlier distance estimates
 
