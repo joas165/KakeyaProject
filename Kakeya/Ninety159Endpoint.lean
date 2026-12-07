@@ -176,21 +176,19 @@ theorem overlap_of_full_shells (f : TubeFamily T d A) {m V}
           mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hH M.coe_nonneg)
             (mul_nonneg (by linarith : 0 ≤ q) (Nat.cast_nonneg s.occupied.card))
 
-/-- The cylinder endpoint from representative separation on the short, middle,
-and long shells. The thin-tube case uses the total tube mass. -/
-theorem logarithmic_squared_norm_of_tube_family_of_full_shells
+/-- A logarithmic overlap budget is needed only above the thickness threshold.
+Below that threshold, total tube mass gives the bound directly. -/
+theorem logarithmic_squared_norm_of_tube_family_of_large_overlap
     (f : TubeFamily T d A) (hδ : f.δ ≤ 1) (hN : 2 ≤ Fintype.card T)
-    (C : ℝ) (c : ℝ≥0) (hc : 0 < c) (extra : ℕ) (hC : 1 ≤ C) (hC_le : C ≤ (2 : ℝ) ^ extra)
-    (hσ_le : (axialLengthConstant d A : ℝ) ≤ (2 : ℝ) ^ extra)
+    (K : ℝ≥0)
     (cover : ∀ m : DyadicIndex (Fintype.card T), 0 < m.val → CylinderCover f m B)
-    (shells : (¬ (Fintype.card T : ℝ) ^ 2 * f.δ ^ (d + 1) ≤ 1) →
-      ∀ m hm, CylinderShellSeparation ((cover m hm).toCylinderLevel f)
-        f.δ (axialLengthConstant d A) c) :
+    (overlap : (¬ (Fintype.card T : ℝ) ^ 2 * f.δ ^ (d + 1) ≤ 1) →
+      ∀ m hm, GlobalOrderedOverlapBound
+        (K * (Nat.log 2 (Fintype.card T) + 1 : ℕ) : ℝ≥0) (cover m hm).occupied
+        (membershipPattern f.tube ∘ (cover m hm).point)) :
     let n : ℕ := d + 2
     let p : ℝ := (n : ℝ) / ((n : ℝ) - 1)
     let V := max (Ninety153.volumeConstant d A : ℝ) (3 * tripleRadiusTransverseCoefficient d)
-    let K := fullShellOverlapConstant (d + 1) extra (axialLengthConstant d A) c
-      (Ninety153.pairConstant d A)
     (∫ x, tubeMultiplicity f.tube x ^ p ∂volume) ^ (((n : ℝ) - 1) / (n : ℝ)) ≤
       ((2 : ℝ) ^ p * (V * (1 + 2 * (K : ℝ))) *
         (2 * Real.log (Fintype.card T : ℝ) / Real.log 2) ^ 2) ^ (((n : ℝ) - 1) / (n : ℝ)) := by
@@ -199,8 +197,6 @@ theorem logarithmic_squared_norm_of_tube_family_of_full_shells
   let α : ℝ := ((n : ℝ) - 1) / (n : ℝ)
   let W : ℝ := 3 * tripleRadiusTransverseCoefficient d
   let V := max (Ninety153.volumeConstant d A : ℝ) W
-  let K := fullShellOverlapConstant (d + 1) extra (axialLengthConstant d A) c
-    (Ninety153.pairConstant d A)
   let L := 2 * Real.log (Fintype.card T : ℝ) / Real.log 2
   change (∫ x, tubeMultiplicity f.tube x ^ p ∂volume) ^ α ≤
     ((2 : ℝ) ^ p * (V * (1 + 2 * (K : ℝ))) * L ^ 2) ^ α
@@ -227,11 +223,32 @@ theorem logarithmic_squared_norm_of_tube_family_of_full_shells
     exact Real.rpow_le_rpow
       (integral_nonneg fun x => Real.rpow_nonneg (tubeMultiplicity_nonneg _ x) _)
       (hMoment.trans hBound) hα
-  · have h := logarithmic_squared_norm_of_tube_family_of_overlap f hδ hN K cover fun m hm =>
-      overlap_of_full_shells f ((cover m hm).toCylinderLevel f) hδ hN hSmall C c hc extra hC hC_le
-        hσ_le (shells hSmall m hm)
+  · have h := logarithmic_squared_norm_of_tube_family_of_overlap f hδ hN K cover (overlap hSmall)
     refine h.trans (Real.rpow_le_rpow (by positivity) ?_ hα)
     gcongr
     exact le_max_left _ _
+
+/-- The cylinder endpoint from representative separation on the short, middle,
+and long shells. The thin-tube case uses the total tube mass. -/
+theorem logarithmic_squared_norm_of_tube_family_of_full_shells
+    (f : TubeFamily T d A) (hδ : f.δ ≤ 1) (hN : 2 ≤ Fintype.card T)
+    (C : ℝ) (c : ℝ≥0) (hc : 0 < c) (extra : ℕ) (hC : 1 ≤ C) (hC_le : C ≤ (2 : ℝ) ^ extra)
+    (hσ_le : (axialLengthConstant d A : ℝ) ≤ (2 : ℝ) ^ extra)
+    (cover : ∀ m : DyadicIndex (Fintype.card T), 0 < m.val → CylinderCover f m B)
+    (shells : (¬ (Fintype.card T : ℝ) ^ 2 * f.δ ^ (d + 1) ≤ 1) →
+      ∀ m hm, CylinderShellSeparation ((cover m hm).toCylinderLevel f)
+        f.δ (axialLengthConstant d A) c) :
+    let n : ℕ := d + 2
+    let p : ℝ := (n : ℝ) / ((n : ℝ) - 1)
+    let V := max (Ninety153.volumeConstant d A : ℝ) (3 * tripleRadiusTransverseCoefficient d)
+    let K := fullShellOverlapConstant (d + 1) extra (axialLengthConstant d A) c
+      (Ninety153.pairConstant d A)
+    (∫ x, tubeMultiplicity f.tube x ^ p ∂volume) ^ (((n : ℝ) - 1) / (n : ℝ)) ≤
+      ((2 : ℝ) ^ p * (V * (1 + 2 * (K : ℝ))) *
+        (2 * Real.log (Fintype.card T : ℝ) / Real.log 2) ^ 2) ^ (((n : ℝ) - 1) / (n : ℝ)) :=
+  logarithmic_squared_norm_of_tube_family_of_large_overlap f hδ hN _ cover
+    fun hLarge m hm =>
+      overlap_of_full_shells f ((cover m hm).toCylinderLevel f) hδ hN hLarge C c hc
+        extra hC hC_le hσ_le (shells hLarge m hm)
 
 end Kakeya.Ninety159

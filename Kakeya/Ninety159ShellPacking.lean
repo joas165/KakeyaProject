@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Tactic.ByContra
 import Mathlib.Tactic.Choose
 import Mathlib.Tactic.Convert
@@ -96,25 +97,17 @@ theorem shell_card_le_of_doubling {X I : Type*} [MetricSpace X] (C : ℕ)
   have htri := dist_triangle (point i) (assignment i) (point j)
   linarith [hSep i hi j hj hne]
 
-/-- Disjoint balls around the points of a Euclidean shell fit outside the
-inner ball, giving the annular volume bound in the manuscript. -/
-theorem euclidean_shell_card_le {k : ℕ} {I : Type*}
+private theorem euclidean_annulus_card_mul_le {k : ℕ} {I : Type*}
     (J : Finset I) (point : I → EuclideanSpace ℝ (Fin (k + 1)))
     (root : EuclideanSpace ℝ (Fin (k + 1)))
-    {c r : ℝ} (hc : 0 < c) (hc₁ : c ≤ 1) (hr : 0 < r)
-    (hFar : ∀ j ∈ J, r ≤ dist (point j) root)
-    (hNear : ∀ j ∈ J, dist (point j) root ≤ 2 * r)
-    (hSep : ∀ i ∈ J, ∀ j ∈ J, i ≠ j → c * r ≤ dist (point i) (point j)) :
-    (J.card : ℝ) ≤ (4 / c + 1) ^ (k + 1) - (2 / c - 1) ^ (k + 1) := by
+    {s lo hi : ℝ} (hs : 0 < s) (hlohi : lo ≤ hi) (hhi : 0 ≤ hi)
+    (hFar : ∀ j ∈ J, lo ≤ dist (point j) root)
+    (hNear : ∀ j ∈ J, dist (point j) root ≤ hi)
+    (hSep : ∀ i ∈ J, ∀ j ∈ J, i ≠ j → 2 * s ≤ dist (point i) (point j)) :
+    (J.card : ℝ) * s ^ (k + 1) + (max 0 (lo - s)) ^ (k + 1) ≤ (hi + s) ^ (k + 1) := by
   classical
-  let s := c * r / 2
-  let inner := r - s
-  let outer := 2 * r + s
-  have hs : 0 < s := by dsimp [s]; positivity
-  have hi : 0 < inner := by
-    have hcr := mul_le_mul_of_nonneg_right hc₁ hr.le
-    dsimp [inner, s]
-    linarith
+  let inner := max 0 (lo - s)
+  let outer := hi + s
   have ho : 0 < outer := by dsimp [outer]; positivity
   let U := ⋃ i ∈ J, Metric.ball (point i) s
   let μ : Measure (EuclideanSpace ℝ (Fin (k + 1))) := volume
@@ -123,10 +116,10 @@ theorem euclidean_shell_card_le {k : ℕ} {I : Type*}
     apply ENNReal.toReal_pos ?_ measure_ball_lt_top.ne
     exact (Metric.isOpen_ball.measure_pos μ
       ⟨0, Metric.mem_ball_self (by norm_num)⟩).ne'
-  have hVolume (x : EuclideanSpace ℝ (Fin (k + 1))) (a : ℝ) (ha : 0 < a) :
+  have hVolume (x : EuclideanSpace ℝ (Fin (k + 1))) (a : ℝ) (ha : 0 ≤ a) :
       μ.real (Metric.ball x a) = a ^ (k + 1) * κ := by
     change (μ (Metric.ball x a)).toReal = _
-    rw [Measure.addHaar_ball_of_pos μ x ha, ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity)]
+    rw [Measure.addHaar_ball μ x ha, ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity)]
     simp [κ, measureReal_def]
   have hBalls : (↑J : Set I).PairwiseDisjoint (fun i => Metric.ball (point i) s) := by
     intro i hi' j hj' hij
@@ -137,7 +130,6 @@ theorem euclidean_shell_card_le {k : ℕ} {I : Type*}
     rw [dist_comm] at hxi'
     have ht := dist_triangle (point i) x (point j)
     have hd := hSep i hi' j hj' hij
-    dsimp [s] at hxi' hxj'
     linarith
   have hOuter : U ⊆ Metric.ball root outer := by
     intro x hx
@@ -156,34 +148,121 @@ theorem euclidean_shell_card_le {k : ℕ} {I : Type*}
     have hxj' := Metric.mem_ball.1 hxj
     rw [dist_comm] at hxj'
     have hxi' := Metric.mem_ball.1 hxi
+    change dist x root < max 0 (lo - s) at hxi'
+    rcases lt_max_iff.mp hxi' with hneg | hlt
+    · exact (not_lt_of_ge dist_nonneg hneg).elim
     have h := dist_triangle (point j) x root
-    dsimp [inner] at hxi'
     linarith [hFar j hj]
   have hInner : Metric.ball root inner ⊆ Metric.ball root outer := by
     apply Metric.ball_subset_ball
     dsimp [inner, outer]
-    linarith
+    exact max_le ho.le (by linarith)
   have hFiniteU : μ U ≠ ⊤ := ne_top_of_le_ne_top measure_ball_lt_top.ne (measure_mono hOuter)
   have hMassU : μ.real U = (J.card : ℝ) * (s ^ (k + 1) * κ) := by
     change μ.real (⋃ i ∈ J, Metric.ball (point i) s) = _
     rw [measureReal_biUnion_finset hBalls (fun _ _ => measurableSet_ball)
       (fun _ _ => measure_ball_lt_top.ne)]
-    simp [hVolume _ _ hs]
+    simp [hVolume _ _ hs.le]
   have hMass := measureReal_mono (μ := μ) (Set.union_subset hOuter hInner) measure_ball_lt_top.ne
   rw [measureReal_union hDisjoint measurableSet_ball hFiniteU measure_ball_lt_top.ne, hMassU,
-    hVolume root inner hi, hVolume root outer ho] at hMass
-  have hCancel : (J.card : ℝ) * s ^ (k + 1) + inner ^ (k + 1) ≤ outer ^ (k + 1) := by
-    apply (mul_le_mul_iff_of_pos_right hκ).mp
-    simpa only [add_mul, mul_assoc] using hMass
-  have hRatioOuter : outer / s = 4 / c + 1 := by
-    dsimp [outer, s]
+    hVolume root inner (le_max_left _ _), hVolume root outer ho.le] at hMass
+  apply (mul_le_mul_iff_of_pos_right hκ).mp
+  simpa only [add_mul, mul_assoc] using hMass
+
+/-- Disjoint balls around the points of a Euclidean shell fit outside the
+inner ball, giving the annular volume bound in the manuscript. -/
+theorem euclidean_shell_card_le {k : ℕ} {I : Type*}
+    (J : Finset I) (point : I → EuclideanSpace ℝ (Fin (k + 1)))
+    (root : EuclideanSpace ℝ (Fin (k + 1)))
+    {c r : ℝ} (hc : 0 < c) (hc₁ : c ≤ 1) (hr : 0 < r)
+    (hFar : ∀ j ∈ J, r ≤ dist (point j) root)
+    (hNear : ∀ j ∈ J, dist (point j) root ≤ 2 * r)
+    (hSep : ∀ i ∈ J, ∀ j ∈ J, i ≠ j → c * r ≤ dist (point i) (point j)) :
+    (J.card : ℝ) ≤ (4 / c + 1) ^ (k + 1) - (2 / c - 1) ^ (k + 1) := by
+  let s := c * r / 2
+  have hs : 0 < s := by dsimp [s]; positivity
+  have hInner : max 0 (r - s) = r - s := by
+    have hcr := mul_le_mul_of_nonneg_right hc₁ hr.le
+    apply max_eq_right
+    dsimp [s]
+    linarith
+  have hAnnulus := euclidean_annulus_card_mul_le J point root hs (by linarith : r ≤ 2 * r)
+    (by positivity) hFar hNear (fun i hi j hj hij => by
+      change 2 * (c * r / 2) ≤ dist (point i) (point j)
+      linarith [hSep i hi j hj hij])
+  rw [hInner] at hAnnulus
+  have hRatioOuter : (2 * r + s) / s = 4 / c + 1 := by
+    dsimp [s]
     field_simp [hc.ne', hr.ne']
     ring
-  have hRatioInner : inner / s = 2 / c - 1 := by
-    dsimp [inner, s]
+  have hRatioInner : (r - s) / s = 2 / c - 1 := by
+    dsimp [s]
     field_simp [hc.ne', hr.ne']
-  have hc' : (J.card : ℝ) ≤ (outer ^ (k + 1) - inner ^ (k + 1)) / s ^ (k + 1) :=
-    (le_div_iff₀ (pow_pos hs _)).2 (le_sub_iff_add_le.2 hCancel)
+  have hc' : (J.card : ℝ) ≤ ((2 * r + s) ^ (k + 1) - (r - s) ^ (k + 1)) / s ^ (k + 1) :=
+    (le_div_iff₀ (pow_pos hs _)).2 (le_sub_iff_add_le.2 hAnnulus)
   rwa [sub_div, ← div_pow, ← div_pow, hRatioOuter, hRatioInner] at hc'
+
+/-- Fixed-radius packing (Lemma 4.1). The annulus has width at most `η`
+when the disjoint balls have radius `η / 2`. -/
+theorem euclidean_sphere_card_le {k : ℕ} {I : Type*}
+    (J : Finset I) (point : I → EuclideanSpace ℝ (Fin (k + 1)))
+    (root : EuclideanSpace ℝ (Fin (k + 1)))
+    {η r : ℝ} (hη : 0 < η) (hr : 0 ≤ r)
+    (hRadius : ∀ j ∈ J, dist (point j) root = r)
+    (hSep : ∀ i ∈ J, ∀ j ∈ J, i ≠ j → η ≤ dist (point i) (point j)) :
+    (J.card : ℝ) ≤ 2 * (k + 1 : ℝ) * (1 + 2 * r / η) ^ k := by
+  let s := η / 2
+  let inner := max 0 (r - s)
+  let outer := r + s
+  have hs : 0 < s := by dsimp [s]; positivity
+  have hi : 0 ≤ inner := le_max_left _ _
+  have ho : 0 < outer := by dsimp [outer]; positivity
+  have hInner : inner ≤ outer := max_le ho.le (by dsimp [outer]; linarith)
+  have hWidth : outer - inner ≤ 2 * s := by
+    have h := le_max_right 0 (r - s)
+    dsimp [inner, outer]
+    linarith
+  have hAnnulus : (J.card : ℝ) * s ^ (k + 1) + inner ^ (k + 1) ≤ outer ^ (k + 1) :=
+    euclidean_annulus_card_mul_le J point root hs le_rfl hr
+      (fun j hj => (hRadius j hj).ge) (fun j hj => (hRadius j hj).le)
+      (fun i hi j hj hij => by
+        change 2 * (η / 2) ≤ dist (point i) (point j)
+        linarith [hSep i hi j hj hij])
+  have hPower := abs_pow_sub_pow_le outer inner (k + 1)
+  rw [abs_of_nonneg (sub_nonneg.mpr (pow_le_pow_left₀ hi hInner _)),
+    abs_of_nonneg (sub_nonneg.mpr hInner), abs_of_nonneg ho.le, abs_of_nonneg hi,
+    max_eq_left hInner, Nat.add_sub_cancel, Nat.cast_add, Nat.cast_one] at hPower
+  have hRatio : outer / s = 1 + 2 * r / η := by
+    dsimp [outer, s]
+    field_simp [hη.ne']
+    ring
+  calc
+    (J.card : ℝ) ≤ (2 * s * (k + 1 : ℝ) * outer ^ k) / s ^ (k + 1) := by
+      apply (le_div_iff₀ (pow_pos hs _)).2
+      exact (le_sub_iff_add_le.2 hAnnulus).trans (hPower.trans
+        (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hWidth (by positivity))
+          (by positivity)))
+    _ = 2 * (k + 1 : ℝ) * (outer / s) ^ k := by
+      rw [pow_succ s k, div_pow outer s k]
+      field_simp [hs.ne']
+    _ = _ := by rw [hRatio]
+
+/-- The auxiliary sphere in Step 8 has radius at most `ρ / 2`. Separation
+by `c * ρ / 2` gives a bound independent of its radius. -/
+theorem euclidean_sphere_card_le_of_scale {k : ℕ} {I : Type*}
+    (J : Finset I) (point : I → EuclideanSpace ℝ (Fin (k + 1)))
+    (root : EuclideanSpace ℝ (Fin (k + 1)))
+    {c ρ r : ℝ} (hc : 0 < c) (hρ : 0 < ρ) (hr : 0 ≤ r) (hrρ : r ≤ ρ / 2)
+    (hRadius : ∀ j ∈ J, dist (point j) root = r)
+    (hSep : ∀ i ∈ J, ∀ j ∈ J, i ≠ j → c * ρ / 2 ≤ dist (point i) (point j)) :
+    (J.card : ℝ) ≤ 2 * (k + 1 : ℝ) * (1 + 2 / c) ^ k := by
+  have hSepPos : 0 < c * ρ / 2 := by positivity
+  have hRatio : 2 * r / (c * ρ / 2) ≤ 2 / c := by
+    apply (div_le_div_iff₀ hSepPos hc).2
+    nlinarith [mul_le_mul_of_nonneg_right hrρ hc.le]
+  have hBase : 1 + 2 * r / (c * ρ / 2) ≤ 1 + 2 / c := by linarith
+  exact (euclidean_sphere_card_le J point root hSepPos hr hRadius hSep).trans
+    (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) hBase k)
+      (by positivity))
 
 end Kakeya.Ninety159

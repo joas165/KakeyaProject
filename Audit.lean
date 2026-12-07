@@ -665,3 +665,9 @@ the geometric, counting, and analytic declarations used throughout the project.
 #print axioms Kakeya.Ninety159.tube_family_moment_le_of_small_thickness
 #print axioms Kakeya.Ninety159.overlap_of_full_shells
 #print axioms Kakeya.Ninety159.logarithmic_squared_norm_of_tube_family_of_full_shells
+
+-- Revision 173: fixed-radius packing and conditional short-shell overlap.
+#print axioms Kakeya.Ninety159.euclidean_sphere_card_le
+#print axioms Kakeya.Ninety173.short_overlap_le_of_radial_separation
+#print axioms Kakeya.Ninety173.overlap_of_radial_shells
+#print axioms Kakeya.Ninety173.logarithmic_squared_norm_of_tube_family_of_radial_shells

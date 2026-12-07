@@ -11,22 +11,22 @@ namespace Kakeya.Ninety159
 
 open Kakeya.Conditional Kakeya.Eighty4 Kakeya.Ninety109 Kakeya.Ninety152
 
-/-- Step 8's shell packing bounds the middle overlap whenever the contributing
-neighbors are separated in each middle shell and `H` dyadic scales reach `ρ`. -/
-theorem middle_overlap_le
+/-- A bound on the number of contributing labels per shell controls the
+overlap in the interval when `H` dyadic scales reach its upper endpoint. -/
+theorem middle_overlap_le_of_shell_card
     {d : ℕ} {T B : Type*} [Fintype T] [DecidableEq T] [LinearOrder B]
     {μ : Measure (Kakeya.Space (d + 1))} {tubes : T → Set (Kakeya.Space (d + 1))}
     {m V} (s : CylinderLevel (B := B) μ tubes m V)
-    (δ b ρ c : ℝ) (hδ : 0 < δ) (hc : 0 < c) (H : ℕ)
+    (δ b ρ M : ℝ) (hδ : 0 < δ) (H : ℕ)
     (hTop : ρ ≤ (2 : ℝ) ^ H * δ)
-    (hSep : ∀ i ∈ s.occupied, ∀ h < H,
+    (hCard : ∀ i ∈ s.occupied, ∀ h < H,
       let r := (2 : ℝ) ^ h * δ
       let J := Ninety153.shellNeighbors s.occupied (membershipPattern tubes ∘ s.point)
         s.point i (max r (max δ b)) (min (2 * r) ρ)
-      ∀ j ∈ J, ∀ l ∈ J, j ≠ l → c * r ≤ dist (s.point j) (s.point l)) :
+      (J.card : ℝ) ≤ M) :
     (∑ i ∈ s.occupied, ∑ j ∈ middleNeighbors s.occupied s.point i δ b ρ,
       ((membershipPattern tubes (s.point i) ∩ membershipPattern tubes (s.point j)).card : ℝ)) ≤
-      (2 * (1 + 4 / c) ^ (d + 1)) * (H : ℝ) *
+      (2 * M) * (H : ℝ) *
         (dyadicScale (Fintype.card T) m * s.occupied.card) := by
   classical
   let R := s.occupied
@@ -35,7 +35,6 @@ theorem middle_overlap_le
   let r (h : ℕ) := (2 : ℝ) ^ h * δ
   let J (i : B) (h : ℕ) := Ninety153.shellNeighbors R I s.point i
     (max (r h) (max δ b)) (min (2 * r h) ρ)
-  let M : ℝ := (1 + 4 / c) ^ (d + 1)
   let w (i j : B) : ℝ := ((I i ∩ I j).card : ℝ)
   have hq : 0 < q := dyadicScale_pos _ _
   have hr_mono : Monotone r := fun _ _ h =>
@@ -97,22 +96,45 @@ theorem middle_overlap_le
       _ ≤ ∑ _h ∈ Finset.range H, M * (2 * q) := by
         apply Finset.sum_le_sum
         intro h hh
-        have hCard : ((J i h).card : ℝ) ≤ M :=
-          shell_card_le (J i h) s.point (s.point i) c (r h) hc (by dsimp [r]; positivity)
-            (fun j hj => by
-              rw [dist_comm]
-              exact (((hShellMem i j h).1 hj).2.2.2.2.trans_le (min_le_left _ _)).le)
-            (hSep i hi h (Finset.mem_range.mp hh))
         calc
           _ ≤ ∑ _j ∈ J i h, 2 * q :=
             Finset.sum_le_sum fun _ _ => (s.overlap_card_lt hi).le
           _ = ((J i h).card : ℝ) * (2 * q) := by simp
-          _ ≤ M * (2 * q) := mul_le_mul_of_nonneg_right hCard (mul_nonneg (by norm_num) hq.le)
+          _ ≤ M * (2 * q) :=
+            mul_le_mul_of_nonneg_right (hCard i hi h (Finset.mem_range.mp hh))
+              (mul_nonneg (by norm_num) hq.le)
       _ = _ := by simp
   calc
     _ ≤ ∑ _i ∈ R, (H : ℝ) * (M * (2 * q)) := Finset.sum_le_sum hRow
     _ = _ := by
-      simp only [Finset.sum_const, nsmul_eq_mul, M, q, R]
+      simp only [Finset.sum_const, nsmul_eq_mul, q, R]
       ring
+
+/-- Shell-scale separation controls the overlap in the middle interval. -/
+theorem middle_overlap_le
+    {d : ℕ} {T B : Type*} [Fintype T] [DecidableEq T] [LinearOrder B]
+    {μ : Measure (Kakeya.Space (d + 1))} {tubes : T → Set (Kakeya.Space (d + 1))}
+    {m V} (s : CylinderLevel (B := B) μ tubes m V)
+    (δ b ρ c : ℝ) (hδ : 0 < δ) (hc : 0 < c) (H : ℕ)
+    (hTop : ρ ≤ (2 : ℝ) ^ H * δ)
+    (hSep : ∀ i ∈ s.occupied, ∀ h < H,
+      let r := (2 : ℝ) ^ h * δ
+      let J := Ninety153.shellNeighbors s.occupied (membershipPattern tubes ∘ s.point)
+        s.point i (max r (max δ b)) (min (2 * r) ρ)
+      ∀ j ∈ J, ∀ l ∈ J, j ≠ l → c * r ≤ dist (s.point j) (s.point l)) :
+    (∑ i ∈ s.occupied, ∑ j ∈ middleNeighbors s.occupied s.point i δ b ρ,
+      ((membershipPattern tubes (s.point i) ∩ membershipPattern tubes (s.point j)).card : ℝ)) ≤
+      (2 * (1 + 4 / c) ^ (d + 1)) * (H : ℝ) *
+        (dyadicScale (Fintype.card T) m * s.occupied.card) := by
+  classical
+  apply middle_overlap_le_of_shell_card s δ b ρ _ hδ H hTop
+  intro i hi h hh
+  dsimp only
+  apply shell_card_le _ s.point (s.point i) c ((2 : ℝ) ^ h * δ) hc (by positivity)
+  · intro j hj
+    rw [dist_comm]
+    have hlt := (Finset.mem_filter.mp hj).2.2.2.2
+    exact (hlt.trans_le (min_le_left _ _)).le
+  · exact hSep i hi h hh
 
 end Kakeya.Ninety159
