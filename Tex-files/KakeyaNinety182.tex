@@ -38,8 +38,7 @@
 	\begin{abstract}
     	We study the Kakeya tube sum in \(\mathbb R^n\) by grouping
     	the exact intersections of each dyadic multiplicity level
-    	into short cylinders. Assuming the existence of globally
-    	\(\delta\)-separated representative points, we prove
+    	into Vitali balls. We prove
     	the \(L^{n/(n-1)}\) estimate through combinatorial incidence
     	counting and geometric packing. 
     \end{abstract}
@@ -90,11 +89,11 @@
 	$\delta$-tubes. See for example \cite{Kroc} or \cite{Tao99}. It is enough to
 	consider the case $p = n$ and the rest of the cases will follow via interpolation
 	\cite{Kroc, Tao99}. In this paper any constant can depend on dimension $n$. Our
-	main theorem is the following.
+	main theorem is the following. 
 	
 \begin{theorem}
 	Let \(n\ge 3\), \(0<\delta\le 1\), and let \(N\ge 2\)
-	tubes as above have \(\delta\)-separated directions.
+	tubes as above have \(\delta\)-separated directions. . 
 	Write
 	\[
 	F(x):=\sum_{a=1}^{N}\mathbf 1_{T_a^\delta}(x).
@@ -107,7 +106,7 @@
 	\[
 	\left\|\sum_{a=1}^{N}\mathbf 1_{T_a^\delta}
 	\right\|_{L^{n/(n-1)}}
-	\lesssim_n(\ln N)^{2(n-1)/n}.
+	\lesssim_n (\ln N)^{(n-1)/n}.
 	\]
 \end{theorem}
 	
@@ -144,6 +143,48 @@
 	
 	Again, a proof can essentially be found in \cite{Kroc}.
 	
+		We also need the following lemma.
+	\begin{lemma}[Vitali covering lemma for balls of equal radius]
+		\label{lem:vitali-equal}
+		Let $\rho>0$ and let $\{B(x_\alpha,\rho)\}_{\alpha\in\mathcal A}$ be a family of balls in $\mathbb R^n$
+		of the same radius (all open or all closed). Then there is $\mathcal S\subseteq\mathcal A$ such that
+		\begin{enumerate}
+			\item[(i)] the balls $B(x_\alpha,\rho)$, $\alpha\in\mathcal S$, are pairwise disjoint,
+			\item[(ii)] $\mathcal S$ is countable, and
+			\item[(iii)] for every $\alpha\in\mathcal A$ there is $\beta\in\mathcal S$ with
+			$|x_\alpha-x_\beta|\le2\rho$ (in particular $B(x_\alpha,\rho)\subseteq B(x_\beta,3\rho)$). Hence
+			\[
+			\bigcup_{\alpha\in\mathcal A}B(x_\alpha,\rho)\subseteq\bigcup_{\beta\in\mathcal S}B(x_\beta,3\rho),
+			\qquad
+			\Bigl|\bigcup_{\alpha\in\mathcal A}B(x_\alpha,\rho)\Bigr|\le3^n\sum_{\beta\in\mathcal S}|B(x_\beta,\rho)|.
+			\]
+		\end{enumerate}
+		If $\mathcal A$ is finite, $\mathcal S$ can be taken to be any maximal pairwise disjoint subfamily.
+	\end{lemma}
+	
+	\begin{proof}
+		By Zorn's lemma there is a maximal pairwise disjoint subfamily $\mathcal S\subseteq\mathcal A$
+		(the union of a chain of pairwise disjoint subfamilies is pairwise disjoint, so chains have upper
+		bounds). For finite $\mathcal A$ this is just a greedy choice. This gives (i).
+		
+		(ii) Each ball has nonempty interior, so it contains a point of $\mathbb Q^n$ in its interior.
+		Disjoint balls contain distinct such points, so $\mathcal S$ injects into $\mathbb Q^n$.
+		
+		(iii) Let $\alpha\in\mathcal A$. If $\alpha\in\mathcal S$ take $\beta=\alpha$. Otherwise, by maximality of
+		$\mathcal S$, $B(x_\alpha,\rho)$ meets some $B(x_\beta,\rho)$ with $\beta\in\mathcal S$. Pick $y$ in the
+		intersection. Then
+		\[
+		|x_\alpha-x_\beta|\le|x_\alpha-y|+|y-x_\beta|\le2\rho,
+		\]
+		and for $z\in B(x_\alpha,\rho)$,
+		\[
+		|z-x_\beta|\le|z-x_\alpha|+|x_\alpha-x_\beta|\le\rho+2\rho=3\rho .
+		\]
+		For open balls the inequalities are strict in the first step and the conclusion holds with the
+		open ball $B(x_\beta,3\rho)$; for closed balls with the closed one. The measure bound follows from
+		countable subadditivity and $|B(x_\beta,3\rho)|=3^n|B(x_\beta,\rho)|$.
+	\end{proof}
+	%------------------------------------------------------------
 	\section{The Generalized Lemma}
 	%-------------------------------------------------------
 	
@@ -216,27 +257,17 @@ For \(S\subseteq\{1,\ldots,N\}\), put
 \]
 Each point in an exact intersection has the same tube indices.
 
-\subsection*{Step 3. Group the intersections into cylindrical pieces}
-Fix \(\rho=c_n q^{-1/(n-1)}\), with \(c_n>0\) fixed.
-By Lemma~\ref{lem:corgeneralized}, each exact intersection lies in
-a ball of radius \(O_n(q^{-1/(n-1)})\) and in each of its defining
-tubes. Projecting the ball onto one such tube axis bounds the required
-axial length. Choose \(c_n\) to absorb the dimensional constant.
-Assign each nonempty \(E_{q,S}\) in its entirety to a cylinder
-containing it, of length at most \(\rho\) and cross-sectional radius
-comparable to \(\delta\). Several exact intersections may be assigned
-to one cylinder. The occupied cylinders \(C_1,\ldots,C_R\) may overlap.
-Their union covers \(E_q\), and \(|C_j|\lesssim_n\rho\delta^{n-1}\).
+\subsection*{Step 3. Cover the intersections set with Vitali balls}
 
+Cover $F_m$ with Vitali balls $B(x_j,3\delta),$ with  $B(x_j,\delta)$ pairwise disjoint and $x_j \in F_m.$  
 
-\subsection*{Step 4. Reduce the problem to counting pieces}
-Choose \(x_j\) from an exact intersection assigned to \(C_j\).
-We can choose the points pairwise $\frac{\delta}{2}$ -separated, since intersection centers are  $\frac{\delta}{2}$-separated.
-It suffices to prove \(R\lesssim_n (N/q)\log(2N)\).
-Indeed, \(q^{p-1}\rho=c_n\), so this count gives
+\subsection*{Step 4. Reduce the problem to counting Vitali balls}
+
+It suffices to prove \(R\lesssim_n \delta^{-1}q^{-1-1/(n-1)}N\).
+Indeed, this count gives
 \[
- q^p|E_q|\lesssim_n q^pR\rho\delta^{n-1}
- \lesssim_n N\delta^{n-1}\log(2N)\lesssim_n\log(2N).
+ q^p|E_q|\lesssim_n q^pR\delta^{n}
+ \lesssim_n N\delta^{n-1} \lesssim 1.
 \]
 
 \subsection*{Step 5. Apply inclusion--exclusion to the representatives}
@@ -247,12 +278,7 @@ Let \(I_j=\{a:x_j\in T_a^\delta\}\), so \(q\le|I_j|<2q\). Write
 Two-term inclusion--exclusion gives
 \(qR\le S\le |\bigcup_j I_j|+P\le N+P\).
 
-\subsection*{Step 6. Identify the overlap estimate}
-Split the total overlap at distance \(\rho\). We seek
-\(P\lesssim_n qR\log(2N)\). Step 8 states the short-distance input and
-Step 9 proves the long-distance bound from shell separation.
-
-\subsection*{Step 7. Estimate the overlap for two points}
+\subsection*{Step 6. Estimate the overlap for two points}
 Put \(D_{ij}=|x_i-x_j|\). For \(D_{ij}>0\),
 \[
  |I_i\cap I_j|\le\min\{|I_i|,|I_j|,C_nD_{ij}^{1-n}\}.
@@ -263,103 +289,14 @@ in one of two antipodal caps of angular radius \(O(\delta/D_{ij})\).
 Direction packing gives \(O_n((1+D_{ij}^{-1})^{n-1})=O_n(D_{ij}^{1-n})\),
 since \(D_{ij}\le2\). 
 
-\subsection*{Step 8. Short-distance overlap.}
+\subsection*{Step 7. The overlap estimate.}
 Write \(m_{ij} = |I_i \cap I_j|\).
-We bound the overlap on \(\frac{\delta}{2} \le D_{ij} < \frac{\delta}{\rho} := b\) by splitting this range into dyadic shells with inner radii \(s = 2^h \delta < b \), \(h \ge -1\). For a fixed shell and root \(i\), let
+We bound the overlap on \(\delta \le D_{ij} \leq 2\) by splitting this range into shells with inner radii \(s = h\delta  < 2\), \(h \ge 1\). For a fixed shell and root \(i\), let
 \[
-J_i(s) := \{j > i : m_{ij} > 0,\; s \le D_{ij} < \min(2s, b)\}.
+J_i(s) := \{j > i : m_{ij} > 0,\; s \le D_{ij} < \min(2s, 2)\}.
 \]
-We choose for each chosen point $x_j,$ where $j \neq i,$ a distinct auxillary point $f(x_j)$ where \(|f(x_j) - x_i| = \min\{2s,\frac{\rho}{2}\}\), and the auxillary points are pairwise $\frac{\delta}{2}$-separated. This can be achieved by pushing the points towards from $x_i$ along the lines connecting $x_{i}$ and $x_j$, since each dyadic sell $J_i(s)$ with respect to a $\delta$- separated directions contain essentially unique point.
-\begin{lemma}[Fixed-radius packing]\label{lem:fixed-radius-packing}
-	Fix \(x_i\in\mathbb R^n\) and \(\rho>0\). Let \(J\) be a finite
-	index set such that
-	\[
-	|x_j-x_i|=s
-	\qquad\text{for every }j\in J.
-	\]
-	If \(|x_j-x_\ell|\ge\eta>0\) for distinct \(j,\ell\in J\), then
-	\[
-	|J|\le 2n\left(1+\frac{s}{\eta}\right)^{n-1}.
-	\]
-	In particular, for \(\eta=\delta/2\),
-	\[
-	|J|\lesssim_n\left(1+\frac{s}{\delta}\right)^{n-1}.
-	\]
-	If instead \(\eta=c\rho/2\), then \(|J|\lesssim_{n,c}1\).
-\end{lemma}
-
-\begin{proof}
-	Put \(r=s\) and \(a=\eta/2\). The open balls
-	\(B(x_j,a)\), \(j\in J\), are pairwise disjoint. Since their
-	centers lie at distance \(r\) from \(x_i\), they lie between
-	radii \((r-a)_+\) and \(r+a\) about \(x_i\), where
-	\(u_+=\max\{u,0\}\). Comparing volumes gives
-	\[
-	|J|a^n
-	\le (r+a)^n-(r-a)_+^n
-	= n\int_{(r-a)_+}^{r+a} t^{n-1}\,dt
-	\le 2na(r+a)^{n-1}.
-	\]
-	Dividing by \(a^n\) and using \(r/a=b/\eta\) proves the bound.
-\end{proof}
-So 
-\[
-|J_i(s)| \le \left(1+\frac{s}{\delta}\right)^{n-1} \lesssim \left(1+\frac{\delta}{\rho\delta}\right)^{n-1} \lesssim q.
-\]
-The condition \(2^h\delta < b \le \rho\) allows at most
-\[
-O_n\left(1+\log\frac{\rho}{\delta}\right)
-= O_n(\log N)
-\]
-shells, since \(N\asymp_n\delta^{1-n}\) and
-\(\rho=c_nq^{-1/(n-1)}\).
-Using \(m_{ij}\le |I_i|<2q\) and
-\(|J_i(2^h\delta)|\lesssim_n1\), we obtain
-\begin{align*}
-	\sum_{\substack{i<j\\\frac{\delta}{2}\le D_{ij}<\rho}} m_{ij}
-	&=
-	\sum_{i=1}^{R}
-	\sum_{\substack{h\geq-1\\2^h\delta<b}}
-	\sum_{j\in J_i(2^h\delta)}m_{ij} \\
-	&\lesssim \sum_{i=1}^{R}\sum_{h \geq -1} t^{1-n}|J_i(2^h\delta)|
-	\\
-	&\lesssim \sum_{h \geq -1}\sum_{i=1}^{R}\left(1+\frac{s}{\delta}\right)^{n-1}|J_i(2^h\delta)| \\
-	&\lesssim \sum_{h \geq -1}\sum_{i=1}^{R}q|J_i(2^h\delta)| \\
-	&\lesssim_n qR \ln N.
-\end{align*}
-
-\subsection*{Step 9. Medium-distance overlap}
-
-We bound the overlap on \(\frac{\delta}{\rho} \le D_{ij} < \rho \) by splitting this range into dyadic shells with inner radii \(s = 2^k \delta < \rho \), \(k \ge 0\). For a fixed shell and root \(i\), let
-\[
-J_i(s) := \{j > i : m_{ij} > 0,\; s \le D_{ij} < \min(2s, b)\}.
-\]
-Lemma \ref{lem:fixed-radius-packing} gives
-\[
-|J_{i}(s)| \lesssim 1.
-\]
-By Step 7, each contributing pair in the
-\(k\)-th shell satisfies
-\[
-m_{ij}\lesssim_n t_k^{1-n}.
-\]
-Summing first over the points in each shell,
-then over the dyadic scales, and finally over
-all representative points, gives
-\begin{equation} \label{eq:key-inequality}
-\begin{aligned}
-	P_{\frac{\delta}{\rho} \leq D_{ij} \le \rho}
-	&=\sum_{i=1}^{R}\sum_{k\ge0}
-	\sum_{j\in J_{i,k}}m_{ij}\\
-	&\lesssim_n
-	\sum_{i=1}^{R}\sum_{k\ge0}
-	q|J_{i,k}|
-	,
-\end{aligned}
-\end{equation}
-where we used $q \leq m_{ij} \leq 2q.$
-We will estimate $|J_{i,k}|.$ 
-\begin{lemma}[Packing at the radius of a shell]
+The following lemma is a spacial case of a packing, when the shell has a radius comparable to the scale. 
+\begin{lemma}[Packing at the radius of a shell] \label{lem:radius-packing}
 	Suppose every closed ball of radius \(2s\) in a metric space can be
 	covered by at most \(C\) closed balls of radius \(s\). In the shell
 	\(r\le d(x,x_0)\le 2r\), a set with pairwise distances at least
@@ -376,40 +313,87 @@ We will estimate $|J_{i,k}|.$
 	\((2+c/2)r\) about \(x_0\). Dividing this annular volume by the
 	volume of one ball gives \(M_{n,c}\).
 \end{proof}
+We will record the following lemma.
+\begin{lemma}[Fixed-radius packing]
+	\label{lem:fixed-radius-packing}
+	Fix \(x_i\in\mathbb R^n\), \(s\geq 0\), \(\delta>0\),
+	and \(\rho>0\). Let \(J\) be a finite index set such that
+	\[
+	s-\delta\leq |x_j-x_i|\leq s+\delta
+	\qquad\text{for every }j\in J.
+	\]
+	If \(|x_j-x_\ell|\geq\eta>0\) for distinct
+	\(j,\ell\in J\), then
+	\[
+	|J|\lesssim_n
+	\left(1+\frac{\delta}{\eta}\right)
+	\left(1+\frac{s+\delta}{\eta}\right)^{n-1}.
+	\]
+	In particular, for \(\eta=\delta/2\),
+	\[
+	|J|\lesssim_n
+	\left(1+\frac{s}{\delta}\right)^{n-1}.
+	\]
+	If instead \(\eta=c\rho/2\) and
+	\(s+\delta\lesssim_n\rho\), then
+	\[
+	|J|\lesssim_{n,c}1.
+	\]
+\end{lemma}
 
-Comparison of volumes gives
-\[
-|J_{i,k}|
-\le
-\frac{(2t_k+ct_k/2)^n}{(ct_k/2)^n}
-=\left(1+\frac4c\right)^n
-\lesssim_n 1.
-\]
-Since this estimate is uniform in \(i\) and \(k\),
-\[
-\max_{1\le i\le R}|J_{i,k}|\lesssim_n 1.
-\]
-Consequently, applying \eqref{eq:key-inequality} yields
-\begin{align*}
-P_{\frac{\delta}{\rho} \leq D_{ij} \le \rho}
-&\lesssim_n
-\sum_{i=1}^{R}\sum_{k\ge0}
-q|J_{i,k}| \\
-&\lesssim_n
-R q \ln N.
-\end{align*}
-\subsection*{Step 10. Long-distance overlap}
-
+\begin{proof}
+	Put \(a=\eta/2\). The open balls
+	\(B(x_j,a)\), \(j\in J\), are pairwise disjoint.
+	Since their centers lie between distances
+	\(s-\delta\) and \(s+\delta\) from \(x_i\),
+	the balls lie in the annular region between radii
+	\((s-\delta-a)_+\) and \(s+\delta+a\),
+	where \(u_+=\max\{u,0\}\).
+	
+	Comparing volumes gives
+	\[
+	\begin{aligned}
+		|J|a^n
+		&\leq (s+\delta+a)^n-(s-\delta-a)_+^n\\
+		&=n\int_{(s-\delta-a)_+}^{s+\delta+a}
+		t^{n-1}\,dt\\
+		&\leq 2n(\delta+a)(s+\delta+a)^{n-1}.
+	\end{aligned}
+	\]
+	Dividing by \(a^n\) and substituting \(a=\eta/2\),
+	we obtain
+	\[
+	\begin{aligned}
+		|J|
+		&\leq 2n
+		\left(1+\frac{2\delta}{\eta}\right)
+		\left(1+\frac{2(s+\delta)}{\eta}\right)^{n-1}\\
+		&\lesssim_n
+		\left(1+\frac{\delta}{\eta}\right)
+		\left(1+\frac{s+\delta}{\eta}\right)^{n-1}.
+	\end{aligned}
+	\]
+	
+	For \(\eta=\delta/2\), this gives
+	\[
+	|J|\lesssim_n
+	\left(1+\frac{s}{\delta}\right)^{n-1}.
+	\]
+	Similarly, if \(\eta=c\rho/2\) and
+	\(s+\delta\lesssim_n\rho\), then
+	\[
+	|J|\lesssim_{n,c}1.
+	\]
+\end{proof}
 Set
 \[
-t_k=2^k\rho,\qquad k\geq0.
+t_k=k\delta,\qquad k\geq 0.
 \]
-The dyadic decomposition is taken over all contributing
+The decomposition is taken over all contributing
 pairwise distances, so that every pair $(i,j)$ with
-$i<j$, $m_{ij}>0$, and $D_{ij}\geq\rho$ belongs to exactly
-one dyadic scale.
-At each scale $t_k$, the representative points are
-chosen to satisfy
+$i<j$, $m_{ij}>0$, and $D_{ij}\geq \delta$ belongs to exactly
+one scale.
+At each scale $t_k$, the representative points satisfy
 \[
 |x_j-x_\ell|\geq ct_k,
 \qquad j,\ell\in J_{i,k},\quad j\neq\ell,
@@ -419,53 +403,65 @@ The selection preserves all contributing pairs and their
 incidence multiplicities $m_{ij}$.
 Define
 \[
-J_{i,k}:=
-\{j>i:m_{ij}>0,\ t_k\le D_{ij}<2t_k\}.
+J_k:=
+\{(i,j):1\le i<j\le R,\ m_{ij}>0,\ 
+k\delta\le D_{ij}<(k+1)\delta\},
 \]
-By Step 7, each contributing pair in the
+and
+\[
+J_{i,k}:=
+\{j:(i,j)\in J_k\}.
+\]
+Here $J_{i,k}$ is a section of $J_k$.
+Consequently,
+\[
+|J_k|=\sum_{i=1}^{R}|J_{i,k}|
+\le R\max_{1\le i\le R}|J_{i,k}|.
+\]
+By Step 6, each contributing pair in the
 \(k\)-th shell satisfies
 \[
-m_{ij}\lesssim_n t_k^{1-n}.
+m_{ij}\leq 2q.
 \]
+Define
+\(
+\rho := q^{-1/(n-1)}.
+\)
 Summing first over the points in each shell,
-then over the dyadic scales, and finally over
-all representative points, gives
-\begin{equation*}
+then over the scales, and finally over
+all representative points, lemma \ref{lem:fixed-radius-packing} gives
+\begin{equation*} 
 	\begin{aligned}
-		P_{\ge\rho}
-		&=\sum_{i=1}^{R}\sum_{k\ge0}
+		P_{\geq \delta}
+		&=\sum_{k}
 		\sum_{j\in J_{i,k}}m_{ij}\\
-		&\lesssim_n
-		\sum_{i=1}^{R}\sum_{k\ge0}
-		t_k^{1-n}|J_{i,k}|\\
-		&=\rho^{1-n}
-		\sum_{i=1}^{R}\sum_{k\ge0}
-		2^{-k(n-1)}|J_{i,k}|\\
+		&=\sum_{k\delta \leq \rho }
+		\sum_{j\in J_{i,k}}m_{ij} + \sum_{k\delta > \rho }
+		\sum_{j\in J_{i,k}}m_{ij}\\
+		&\leq \sum_{k\delta \leq \rho }
+		2q|J_{k}| + \sum_{k\delta > \rho }
+		(k\delta)^{1-n}|J_{k}|\\
 		&\lesssim_n q
-		\sum_{i=1}^{R}\sum_{k\ge0}
-		2^{-k(n-1)}|J_{i,k}|.
+		\sum_{k\delta \leq \rho }
+		R\max_{1\le i\le R}|J_{i,k}| + R\sum_{k\delta > \rho }(k\delta)^{1-n}\max_{1\le i\le R}|J_{i,k}|\\
+		&\lesssim_n q
+		\sum_{k\delta \leq \rho }
+		R + RN\sum_{k\delta > \rho }(k)^{1-n}\\
+		&\lesssim_n qR\delta^{-1}\rho + RN\int_{\rho/\delta}^{\infty}t^{1-n}\,dt
+		 \\
+		&\lesssim_n qR\delta^{-1}\rho + RN\left(\frac{\delta}{\rho}\right)^{n-2} \\
+		&\lesssim_n qR\delta^{-1}\rho + R\delta^{-1}q\rho \\
+		&\lesssim_n qR\delta^{-1}\rho.
 	\end{aligned}
 \end{equation*}
 
-Consequently, applying above and lemma \ref{lem:fixed-radius-packing} yields
-\begin{align*}
-	P_{\ge\rho}
-	&\lesssim_n q
-	\sum_{k\ge0}2^{-k(n-1)}
-	\sum_{i=1}^{R}|J_{i,k}|\\
-	&\le qR\sum_{k\ge0}2^{-k(n-1)}
-	\max_{1\le i\le R}|J_{i,k}|\\
-	&\lesssim_n qR\sum_{k\ge0}2^{-k(n-1)}\\
-	&\lesssim_n qR.
-\end{align*}
 
-
-\subsection*{Step 11. Count the cylinders and sum the levels}
+\subsection*{Step 8. Count the Vitali balls  and sum the levels}
 Fix a dyadic level \(q\ge2\). Under the geometric hypotheses of
-Steps 8 and 9,
+Step 7 gives,
 \[
- P=P_{<\rho}+P_{\ge\rho}\lesssim_n qR \log(2q) + qR
- \lesssim_n qR \log(2q).
+ P 
+ \lesssim_n qR\delta^{-1}\rho.
 \]
 For
 \(d(a)=\#\{j:a\in I_j\}\), double counting gives
@@ -502,19 +498,19 @@ Consequently,
 Since \(qR\le S<2qR\) when \(R>0\), Cauchy--Schwarz yields
 \[
  (qR)^2\le S^2\le N\sum_a d(a)^2
- =N(S+2P)\lesssim_n NqR \log(2q).
+ =N(S+2P)\lesssim_n NqR\delta^{-1}\rho.
 \]
-Division by \(qR\) gives \(R\lesssim_n (N/q)\log(2q)\);
+Division by \(qR\) gives \(R\lesssim_n (N/q)\delta^{-1}\rho\);
 the empty case is immediate. Substituting into the cover estimate gives
 \[
- q^p|E_q|\lesssim_n q^p R\rho\delta^{n-1}
- \lesssim_n (q^{p-1}\rho)(N\delta^{n-1})\log(2q)
- \lesssim_n \log(2q).
+ q^p|E_q|\lesssim_n q^p R\delta^{n}
+ \lesssim_n (q^{p-1})(\rho N\delta^{n-1}) 
+ \lesssim_n 1.
 \] Summing over the
 \(O(\log(2N))\) levels, including the level \(q=1\) from Step 1, gives
 \[
- \|F\|_p^p\lesssim_n (\log(2N))^2,\qquad
- \|F\|_p\lesssim_n (\ln N)^{2(n-1)/n},
+ \|F\|_p^p\lesssim_n \log(N),\qquad
+ \|F\|_p\lesssim_n (\ln N)^{(n-1)/n},
 \]
 since \(N\ge2\).
 
