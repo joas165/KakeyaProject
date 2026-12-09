@@ -395,7 +395,7 @@ $i<j$, $m_{ij}>0$, and $D_{ij}\geq \delta$ belongs to exactly
 one scale.
 At each scale $t_k$, the representative points satisfy
 \[
-|x_j-x_\ell|\geq ct_k,
+|x_j-x_\ell|\geq t_k,
 \qquad j,\ell\in J_{i,k},\quad j\neq\ell,
 \]
 where $0<c\leq1$ depends only on $n$.
@@ -434,10 +434,10 @@ all representative points, lemma \ref{lem:fixed-radius-packing} gives
 	\begin{aligned}
 		P_{\geq \delta}
 		&=\sum_{k}
-		\sum_{j\in J_{i,k}}m_{ij}\\
+		\sum_{(i,j)\in J_{k}}m_{ij}\\
 		&=\sum_{k\delta \leq \rho }
-		\sum_{j\in J_{i,k}}m_{ij} + \sum_{k\delta > \rho }
-		\sum_{j\in J_{i,k}}m_{ij}\\
+		\sum_{(i,j)\in J_{k}}m_{ij} + \sum_{k\delta > \rho }
+		\sum_{(i,j)\in J_{k}}m_{ij}\\
 		&\leq \sum_{k\delta \leq \rho }
 		2q|J_{k}| + \sum_{k\delta > \rho }
 		(k\delta)^{1-n}|J_{k}|\\

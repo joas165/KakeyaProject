@@ -1,6 +1,6 @@
 # KakeyaProject
 
-The current manuscript is KakeyaNinety182. Import `Kakeya.Ninety182Endpoint` for `Kakeya.Ninety182.logarithmic_norm_of_separated_directions_of_linear_shells`. In the project's unit-tube model, the theorem gives a conditional Lebesgue $L^p$ bound of order $(\ln N)^{1/p}$ with $p=n/(n-1)$, $n\ge3$, and $N\ge2$. [Manuscript](Tex-files/KakeyaNinety182.tex), [Ninety182Endpoint.lean](Kakeya/Ninety182Endpoint.lean)
+The current manuscript is KakeyaNinety183. Import `Kakeya.Ninety182Endpoint` for `Kakeya.Ninety182.logarithmic_norm_of_separated_directions_of_linear_shells`. In the project's unit-tube model, the theorem gives a conditional Lebesgue $L^p$ bound of order $(\ln N)^{1/p}$ with $p=n/(n-1)$, $n\ge3$, and $N\ge2$. [Manuscript](Tex-files/KakeyaNinety182.tex), [Ninety182Endpoint.lean](Kakeya/Ninety182Endpoint.lean)
 
 Each dyadic level admits a finite cover by balls of radius $3\delta$, centered on the level, whose undilated $\delta$-balls are pairwise disjoint. The incidence sets count every original tube through each center. [Ninety182Vitali.lean](Kakeya/Ninety182Vitali.lean)
 
