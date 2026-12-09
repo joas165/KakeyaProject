@@ -671,3 +671,16 @@ the geometric, counting, and analytic declarations used throughout the project.
 #print axioms Kakeya.Ninety173.short_overlap_le_of_radial_separation
 #print axioms Kakeya.Ninety173.overlap_of_radial_shells
 #print axioms Kakeya.Ninety173.logarithmic_squared_norm_of_tube_family_of_radial_shells
+
+-- Revision 182: equal-radius Vitali balls, thin shells, and the conditional endpoint.
+#print axioms Kakeya.Ninety182.card_mul_delta_pow_le_of_separated_directions
+#print axioms Kakeya.Ninety182.exists_countable_vitali_centers
+#print axioms Kakeya.Ninety182.exists_equal_radius_vitali
+#print axioms Kakeya.Ninety182.exists_vitaliLevel
+#print axioms Kakeya.Ninety182.VitaliLevel.mass_bound
+#print axioms Kakeya.Ninety182.euclidean_thin_annulus_card_le
+#print axioms Kakeya.Ninety182.overlap_of_linear_shells
+#print axioms Kakeya.Ninety182.VitaliLevel.count_mul_le
+#print axioms Kakeya.Ninety182.level_budget
+#check Kakeya.Ninety182.logarithmic_norm_of_separated_directions_of_linear_shells
+#print axioms Kakeya.Ninety182.logarithmic_norm_of_separated_directions_of_linear_shells

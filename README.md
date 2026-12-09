@@ -1,12 +1,10 @@
 # KakeyaProject
 
-The current manuscript is KakeyaNinety160. Import `Kakeya.Ninety159Endpoint` for `Kakeya.Ninety159.logarithmic_squared_norm_of_tube_family_of_full_shells`. In the project's unit-tube model, the theorem gives a conditional Lebesgue $L^p$ bound of order $(\ln N)^{2/p}$ with $p=n/(n-1)$ and $N\ge2$. [Manuscript](Tex-files/KakeyaNinety160.tex), [Ninety159Endpoint.lean](Kakeya/Ninety159Endpoint.lean)
+The current manuscript is KakeyaNinety182. Import `Kakeya.Ninety182Endpoint` for `Kakeya.Ninety182.logarithmic_norm_of_separated_directions_of_linear_shells`. In the project's unit-tube model, the theorem gives a conditional Lebesgue $L^p$ bound of order $(\ln N)^{1/p}$ with $p=n/(n-1)$, $n\ge3$, and $N\ge2$. [Manuscript](Tex-files/KakeyaNinety182.tex), [Ninety182Endpoint.lean](Kakeya/Ninety182Endpoint.lean)
 
-Each exact membership piece fits in a cylinder cut from an original tube. At level $q$, the axial length is $\rho=C_\rho q^{-1/(n-1)}$ and the volume is bounded by a dimensional constant times $\rho\delta^{n-1}$. A cover can assign several exact pieces to one cylinder. Each occupied cylinder has a representative in an assigned piece. [Ninety159Cylinders.lean](Kakeya/Ninety159Cylinders.lean)
+Each dyadic level admits a finite cover by balls of radius $3\delta$, centered on the level, whose undilated $\delta$-balls are pairwise disjoint. The incidence sets count every original tube through each center. [Ninety182Vitali.lean](Kakeya/Ninety182Vitali.lean)
 
-When $N^2\delta^{n-1}>1$, the endpoint assumes globally $\delta$-separated representatives and separation at the radius of every contributing shell. Step 8 estimates $[\delta,b)$, with cutoff $b=\min(\rho,C\delta q^{1/(n-1)})$. The same dyadic packing and multiplicity bound control the middle interval $[\max(\delta,b),\rho)$ because at most $O(\log N)$ doublings of $\delta$ reach $\rho$. Step 9 estimates $[\rho,\infty)$. For $N^2\delta^{n-1}\le1$, total tube volume and the pointwise multiplicity bound give the endpoint directly. [Ninety159Shells.lean](Kakeya/Ninety159Shells.lean), [Ninety159Middle.lean](Kakeya/Ninety159Middle.lean), [Ninety159Endpoint.lean](Kakeya/Ninety159Endpoint.lean)
-
-Use `logarithmic_squared_norm_of_tube_family` to supply a middle overlap budget directly. The project also proves the metric doubling and Euclidean annular forms of the Step 9 packing lemma. [Ninety159Endpoint.lean](Kakeya/Ninety159Endpoint.lean), [Ninety159ShellPacking.lean](Kakeya/Ninety159ShellPacking.lean)
+Step 7 additionally requires a Vitali cover at each level $q\ge2$ in which contributing neighbors in the same shell $[k\delta,(k+1)\delta)$ have mutual distances at least $ck\delta$. With this hypothesis, thin-annulus packing and the two-point incidence estimate give $P\lesssim qR\rho/\delta$ for $\rho=q^{-1/(n-1)}$. Step 8 uses Cauchy–Schwarz to bound the number $R$ of balls and obtains a uniform moment budget per level. [Ninety182ShellPacking.lean](Kakeya/Ninety182ShellPacking.lean), [Ninety182Shells.lean](Kakeya/Ninety182Shells.lean), [Ninety182Endpoint.lean](Kakeya/Ninety182Endpoint.lean)
 
 ## Earlier distance estimates
 

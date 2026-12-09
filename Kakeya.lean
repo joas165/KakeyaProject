@@ -72,4 +72,5 @@ public import Kakeya.Ninety153Endpoint
 public import Kakeya.Ninety159Endpoint
 public import Kakeya.Ninety159ShellPacking
 public import Kakeya.Ninety173Endpoint
+public import Kakeya.Ninety182Endpoint
 @[expose] public section

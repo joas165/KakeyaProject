@@ -97,7 +97,8 @@ theorem shell_card_le_of_doubling {X I : Type*} [MetricSpace X] (C : ℕ)
   have htri := dist_triangle (point i) (assignment i) (point j)
   linarith [hSep i hi j hj hne]
 
-private theorem euclidean_annulus_card_mul_le {k : ℕ} {I : Type*}
+/-- Volume comparison for disjoint balls around points in a Euclidean annulus. -/
+theorem euclidean_annulus_card_mul_le {k : ℕ} {I : Type*}
     (J : Finset I) (point : I → EuclideanSpace ℝ (Fin (k + 1)))
     (root : EuclideanSpace ℝ (Fin (k + 1)))
     {s lo hi : ℝ} (hs : 0 < s) (hlohi : lo ≤ hi) (hhi : 0 ≤ hi)
