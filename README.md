@@ -1,10 +1,10 @@
 # KakeyaProject
 
-The current manuscript is [KakeyaNinety148](Tex-files/KakeyaNinety148.tex). The corresponding Lean module constructs disjoint measurable cells from a finite equal-radius ball cover. Intersecting the greedy gains with those cells preserves their captured mass. Each positive-mass piece supplies a representative point and exactly $q$ tubes through that point. The incidence second moment then bounds the number of retained tube–ball pairs directly. [Ninety148GlobalVitali.lean](Kakeya/Ninety148GlobalVitali.lean)
+The current manuscript is KakeyaNinety183. Import `Kakeya.Ninety182Endpoint` for `Kakeya.Ninety182.logarithmic_norm_of_separated_directions_of_linear_shells`. In the project's unit-tube model, the theorem gives a conditional Lebesgue $L^p$ bound of order $(\ln N)^{1/p}$ with $p=n/(n-1)$, $n\ge3$, and $N\ge2$. [Manuscript](Tex-files/KakeyaNinety182.tex), [Ninety182Endpoint.lean](Kakeya/Ninety182Endpoint.lean)
 
-Import `Kakeya.Ninety148GlobalVitali` to use this route independently of the earlier Hall development.
+Each dyadic level admits a finite cover by balls of radius $3\delta$, centered on the level, whose undilated $\delta$-balls are pairwise disjoint. The incidence sets count every original tube through each center. [Ninety182Vitali.lean](Kakeya/Ninety182Vitali.lean)
 
-The conditional endpoints `logarithmic_squared_moment_of_global_vitali` and `logarithmic_squared_norm_of_global_vitali` give bounds of order $(\log(2N))^2$ for the $p$-th moment and $(\log(2N))^{2/p}$ for the norm with $p=n/(n-1)$. Their inputs include the finite ball cover or its resulting cells, greedy mass capture, localized piece volume, and total incidence overlap. The overlap hypothesis includes distinct labels attached to the same global ball. The manuscript's cylinder packing argument assumes a disjoint cylinder per retained label, so applying it to these pairs requires an additional argument controlling the multiplicity of labels per ball and relating the balls to the cylinders.
+Step 7 additionally requires a Vitali cover at each level $q\ge2$ in which contributing neighbors in the same shell $[k\delta,(k+1)\delta)$ have mutual distances at least $ck\delta$. With this hypothesis, thin-annulus packing and the two-point incidence estimate give $P\lesssim qR\rho/\delta$ for $\rho=q^{-1/(n-1)}$. Step 8 uses Cauchy–Schwarz to bound the number $R$ of balls and obtains a uniform moment budget per level. [Ninety182ShellPacking.lean](Kakeya/Ninety182ShellPacking.lean), [Ninety182Shells.lean](Kakeya/Ninety182Shells.lean), [Ninety182Endpoint.lean](Kakeya/Ninety182Endpoint.lean)
 
 ## Earlier distance estimates
 

@@ -631,3 +631,56 @@ the geometric, counting, and analytic declarations used throughout the project.
 #print axioms Kakeya.Ninety148.retained_count
 #print axioms Kakeya.Ninety148.logarithmic_squared_moment_of_global_vitali
 #print axioms Kakeya.Ninety148.logarithmic_squared_norm_of_global_vitali
+
+-- KakeyaNinety152, occupied cylinders and representative shell overlap.
+#print axioms Kakeya.Ninety152.shell_card_le
+#print axioms Kakeya.Ninety152.overlap_le_of_shells
+#print axioms Kakeya.Ninety152.long_shell_weights_le
+#print axioms Kakeya.Ninety152.CylinderLevel.of_assignment
+#print axioms Kakeya.Ninety152.CylinderLevel.overlap_card_lt
+#print axioms Kakeya.Ninety152.CylinderLevel.overlap_of_separated_shells
+#print axioms Kakeya.Ninety152.CylinderLevel.mass_bound
+#print axioms Kakeya.Ninety152.CylinderLevel.level_budget
+#print axioms Kakeya.Ninety152.unit_level_budget
+#print axioms Kakeya.Ninety152.logarithmic_squared_norm_of_cylinders
+
+-- KakeyaNinety153, concrete pair geometry, cylinder volumes and shell budgets.
+#print axioms Kakeya.Ninety109.TubeFamily.two_point_overlap_all
+#print axioms Kakeya.Ninety153.exact_piece_localized
+#print axioms Kakeya.Ninety153.cylinderLevel_of_pair_overlap
+#print axioms Kakeya.Ninety153.overlap_of_manuscript_shells
+#print axioms Kakeya.Ninety153.logarithmic_squared_norm_of_tube_family
+
+-- KakeyaNinety159, projected cylinders, shell packing, and the conditional endpoint.
+#print axioms Kakeya.Ninety159.exact_piece_subset_projectedCylinder
+#print axioms Kakeya.Ninety159.cylinderCover
+#print axioms Kakeya.Ninety159.shell_card_le_of_doubling
+#print axioms Kakeya.Ninety159.euclidean_shell_card_le
+#print axioms Kakeya.Ninety159.overlap_of_manuscript_shells_uniform
+#print axioms Kakeya.Ninety159.logarithmic_squared_norm_of_tube_family
+
+-- KakeyaNinety160, middle shell overlap and the full shell endpoint.
+#print axioms Kakeya.Ninety159.middle_overlap_le
+#print axioms Kakeya.Ninety159.cylinderRadius_le_dyadic_mul_delta_of_large_count
+#print axioms Kakeya.Ninety159.tube_family_moment_le_of_small_thickness
+#print axioms Kakeya.Ninety159.overlap_of_full_shells
+#print axioms Kakeya.Ninety159.logarithmic_squared_norm_of_tube_family_of_full_shells
+
+-- Revision 173: fixed-radius packing and conditional short-shell overlap.
+#print axioms Kakeya.Ninety159.euclidean_sphere_card_le
+#print axioms Kakeya.Ninety173.short_overlap_le_of_radial_separation
+#print axioms Kakeya.Ninety173.overlap_of_radial_shells
+#print axioms Kakeya.Ninety173.logarithmic_squared_norm_of_tube_family_of_radial_shells
+
+-- Revision 182: equal-radius Vitali balls, thin shells, and the conditional endpoint.
+#print axioms Kakeya.Ninety182.card_mul_delta_pow_le_of_separated_directions
+#print axioms Kakeya.Ninety182.exists_countable_vitali_centers
+#print axioms Kakeya.Ninety182.exists_equal_radius_vitali
+#print axioms Kakeya.Ninety182.exists_vitaliLevel
+#print axioms Kakeya.Ninety182.VitaliLevel.mass_bound
+#print axioms Kakeya.Ninety182.euclidean_thin_annulus_card_le
+#print axioms Kakeya.Ninety182.overlap_of_linear_shells
+#print axioms Kakeya.Ninety182.VitaliLevel.count_mul_le
+#print axioms Kakeya.Ninety182.level_budget
+#check Kakeya.Ninety182.logarithmic_norm_of_separated_directions_of_linear_shells
+#print axioms Kakeya.Ninety182.logarithmic_norm_of_separated_directions_of_linear_shells
